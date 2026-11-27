@@ -149,13 +149,12 @@
   -webkit-overflow-scrolling: touch;
   padding: 8px 6px 14px;
   scrollbar-width: none;
-  /* Hide scrollbar on desktop (arrows handle navigation) */
   -ms-overflow-style: none;
 }
 
-.projects-grid::-webkit-scrollbar {
+.projects-grid::-webkit-scrollbar,
+.cert-scroll-track::-webkit-scrollbar {
   display: none;
-  /* Hide scrollbar on desktop */
 }
 
 .proj-card {
@@ -222,21 +221,23 @@
 
 .proj-rect-content {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  min-height: 210px;
+  grid-template-columns: 1fr;
   flex: 1;
 }
 
 .proj-thumb {
-  border-right: var(--border);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: var(--border);
   background: #f5f5f5;
   overflow: hidden;
-  min-height: 210px;
+  min-height: 0;
 }
 
 .proj-thumb img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
   transition: transform 0.25s ease;
 }
@@ -413,7 +414,7 @@
   color: var(--dark);
 }
 
-/* ==================== SECTION 03: ACHIEVEMENTS (HORIZONTAL SCROLL) ==================== */
+/* ==================== SECTION 03: ACHIEVEMENTS ==================== */
 .cert-controls-row {
   display: flex;
   align-items: center;
@@ -471,13 +472,7 @@
   -webkit-overflow-scrolling: touch;
   padding: 8px 6px 14px;
   scrollbar-width: none;
-  /* Hide scrollbar on desktop (arrows handle navigation) */
   -ms-overflow-style: none;
-}
-
-.cert-scroll-track::-webkit-scrollbar {
-  display: none;
-  /* Hide scrollbar on desktop */
 }
 
 .cert-card {
@@ -510,7 +505,8 @@
 }
 
 .cert-preview {
-  height: 145px;
+  position: relative;
+  aspect-ratio: 4 / 3;
   background: var(--tint);
   border-bottom: var(--border);
   display: flex;
@@ -526,7 +522,43 @@
 .cert-preview img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.proj-thumb.image-missing,
+.cert-preview.image-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: var(--tint);
+  background-image: radial-gradient(rgba(18, 18, 18, 0.18) 1px, transparent 1px);
+  background-size: 16px 16px;
+  text-align: center;
+}
+
+.proj-thumb.image-missing::after,
+.cert-preview.image-missing::after {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.proj-thumb.image-missing::after {
+  content: "PROJECT PREVIEW\A Add image · 1200 x 800";
+}
+
+.cert-preview.image-missing::after {
+  content: "CERTIFICATE PREVIEW\A Add 1200 x 1600 image";
+}
+
+.proj-thumb.image-missing img,
+.cert-preview.image-missing img {
+  display: none;
 }
 
 .cert-preview i {
@@ -932,18 +964,21 @@
 }
 
 .spill.easy {
-  border-color: #00b8a3;
-  color: #00b8a3;
+  border-color: #00796b;
+  background: #e7f7f3;
+  color: #00574d;
 }
 
 .spill.medium {
-  border-color: #ffc01e;
-  color: #ffc01e;
+  border-color: #a56a00;
+  background: #fff3d4;
+  color: #704700;
 }
 
 .spill.hard {
-  border-color: #ff375f;
-  color: #ff375f;
+  border-color: #c62847;
+  background: #ffedf0;
+  color: #922139;
 }
 
 .cf-info-row {

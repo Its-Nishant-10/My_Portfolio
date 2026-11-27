@@ -35,6 +35,21 @@
     grid-template-columns: 1fr;
   }
 
+  .hero-left,
+  .hero-right,
+  .hero-stats,
+  .hstat {
+    min-width: 0;
+  }
+
+  .hero-stats {
+    width: 100%;
+  }
+
+  .projects-grid {
+    padding: 8px 4px 14px;
+  }
+
   .proj-card {
     flex: 0 0 88%;
     min-width: 320px;
@@ -165,6 +180,11 @@
     display: none;
   }
 
+  .profile-photo {
+    aspect-ratio: 16 / 9;
+    object-position: center 35%;
+  }
+
   .sticker-top-right {
     top: -12px;
     right: 6px;
@@ -232,25 +252,9 @@
     font-size: 1.4rem;
   }
 
-  .projects-grid {
-    padding: 6px 4px 14px;
-    gap: 14px;
-  }
-
-  .proj-card {
-    flex: 0 0 86%;
-    min-width: 260px;
-  }
-
-  .proj-rect-content {
-    grid-template-columns: 1fr;
-  }
-
-  .proj-thumb {
-    border-right: none;
-    border-bottom: var(--border);
-    height: 150px;
-    min-height: 150px;
+  .projects-grid,
+  .cert-scroll-track {
+    gap: 16px;
   }
 
   .proj-card-body {
@@ -261,9 +265,13 @@
     font-size: 0.95rem;
   }
 
+  .proj-card {
+    flex-basis: 86%;
+    min-width: 260px;
+  }
+
   .cert-scroll-track {
     padding: 6px 4px 16px;
-    gap: 14px;
   }
 
   .cert-card {
@@ -275,6 +283,15 @@
   .cert-count-badge {
     font-size: 0.68rem;
     padding: 4px 10px;
+  }
+
+  .proj-controls-row,
+  .cert-controls-row {
+    align-items: flex-start;
+  }
+
+  .proj-controls-right {
+    justify-content: flex-end;
   }
 
   .proj-github-corner-btn {
@@ -435,6 +452,16 @@
     height: 42px;
     bottom: 16px;
     right: 16px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-github {
+    grid-column: 1 / -1;
   }
 }
 

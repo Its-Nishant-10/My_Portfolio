@@ -1,103 +1,155 @@
-    <!-- ==================== SECTION 03: ACHIEVEMENTS ==================== -->
-    <!-- HOW TO UPDATE: Edit each <article class="cert-card"> below.
+<!-- ==================== SECTION 03: ACHIEVEMENTS ==================== -->
+<!-- HOW TO UPDATE: Edit each <article class="cert-card"> below.
          To add a certificate image, replace the <i class="fa-solid ..."> + <span> block inside .cert-preview with:
          <img src="contents/your-cert.jpg" alt="Certificate Title" loading="lazy" />
-         Carousel logic: js/ui.js | Styles: css/sections.css -->
-    <section id="achievements" class="section">
-      <div class="section-bg-text">CERTIFICATES</div>
-      <div class="container">
-        <div class="section-header">
-          <h2>Achievements <span class="section-num">03</span></h2>
-          <p class="section-sub">Certifications, hackathons &amp; milestones.</p>
-        </div>
+         Image guidance: README.md | Carousel logic: js/ui.js -->
+<section id="achievements" class="section">
+  <div class="section-bg-text">CERTIFICATES</div>
+  <div class="container">
+    <div class="section-header">
+      <h2>Achievements <span class="section-num">03</span></h2>
+      <p class="section-sub">Certifications, hackathons &amp; milestones.</p>
+    </div>
 
-        <div class="cert-controls-row">
-          <span class="cert-count-badge" id="cert-counter">CERTIFICATES [01 / 04] · SCROLL →</span>
-          <div class="cert-nav-controls">
-            <button type="button" class="cert-nav-btn" id="cert-prev" aria-label="Scroll certificates left">←</button>
-            <button type="button" class="cert-nav-btn" id="cert-next" aria-label="Scroll certificates right">→</button>
+    <div class="cert-controls-row">
+      <span class="cert-count-badge" id="cert-counter">CERTIFICATES</span>
+      <div class="cert-nav-controls">
+        <button type="button" class="cert-nav-btn" id="cert-prev" aria-label="Scroll certificates left"
+          aria-controls="cert-track">←</button>
+        <button type="button" class="cert-nav-btn" id="cert-next" aria-label="Scroll certificates right"
+          aria-controls="cert-track">→</button>
+      </div>
+    </div>
+
+    <div class="cert-scroll-track" id="cert-track" tabindex="0"
+      aria-label="Certificates and achievements, scroll horizontally">
+
+      <!-- Certificate 1: Adobe University Hackathon -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">ADOBE_HACKATHON.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=1d91Dzhyi0-qWMRHHN7MkuYDDj68SBFgG&sz=w1000"
+            alt="Adobe University Hackathon Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>Adobe University Hackathon</h3>
+          <p class="cert-issuer">Adobe</p>
+          <div class="cert-meta">
+            <span>Hackathon</span>
+            <a href="https://drive.google.com/file/d/1d91Dzhyi0-qWMRHHN7MkuYDDj68SBFgG/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
           </div>
         </div>
+      </article>
 
-        <!-- Horizontal Certificate Scroll Track (Replace template details & images with your certificates) -->
-        <div class="cert-scroll-track" id="cert-track" tabindex="0" aria-label="Certificates horizontal list">
-          <article class="cert-card">
-            <div class="cert-card-top">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="cert-id">CERT_01.pdf</span>
-            </div>
-            <div class="cert-preview">
-              <!-- Swap icon block for <img src="contents/cert1.jpg" alt="Certificate 1" /> -->
-              <i class="fa-solid fa-award"></i>
-              <span>CERTIFICATE TEMPLATE</span>
-            </div>
-            <div class="cert-body">
-              <h3>Certificate Title 01</h3>
-              <p class="cert-issuer">Organization / Platform</p>
-              <div class="cert-meta">
-                <span>2026</span>
-                <a href="#" class="cert-link" onclick="return false;">View ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card-top">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="cert-id">CERT_02.pdf</span>
-            </div>
-            <div class="cert-preview">
-              <i class="fa-solid fa-trophy"></i>
-              <span>CERTIFICATE TEMPLATE</span>
-            </div>
-            <div class="cert-body">
-              <h3>Hackathon / Event 02</h3>
-              <p class="cert-issuer">Hackathon / Institute</p>
-              <div class="cert-meta">
-                <span>2025</span>
-                <a href="#" class="cert-link" onclick="return false;">View ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card-top">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="cert-id">CERT_03.pdf</span>
-            </div>
-            <div class="cert-preview">
-              <i class="fa-solid fa-certificate"></i>
-              <span>CERTIFICATE TEMPLATE</span>
-            </div>
-            <div class="cert-body">
-              <h3>Specialization / Course 03</h3>
-              <p class="cert-issuer">Tech Platform / Academy</p>
-              <div class="cert-meta">
-                <span>2025</span>
-                <a href="#" class="cert-link" onclick="return false;">View ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-card-top">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="cert-id">CERT_04.pdf</span>
-            </div>
-            <div class="cert-preview">
-              <i class="fa-solid fa-medal"></i>
-              <span>CERTIFICATE TEMPLATE</span>
-            </div>
-            <div class="cert-body">
-              <h3>Achievement / Badge 04</h3>
-              <p class="cert-issuer">Community / Contest</p>
-              <div class="cert-meta">
-                <span>2024</span>
-                <a href="#" class="cert-link" onclick="return false;">View ↗</a>
-              </div>
-            </div>
-          </article>
+      <!-- Certificate 2: AISOC Symposium -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">AISOC_SYMPOSIUM.pdf</span>
         </div>
-      </div>
-    </section>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=1GBuwpJ9H2Wh9dde4wn0SndndvmyYGmM8&sz=w1000"
+            alt="AISOC Symposium Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>AISOC Symposium</h3>
+          <p class="cert-issuer">KIIT</p>
+          <div class="cert-meta">
+            <span>Symposium</span>
+            <a href="https://drive.google.com/file/d/1GBuwpJ9H2Wh9dde4wn0SndndvmyYGmM8/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
 
+      <!-- Certificate 3: Build With Gemini -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">BUILD_WITH_GEMINI.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=1E6fcW1mEu0atgFvauyRN21BJEbVCdJqj&sz=w1000"
+            alt="Build With Gemini Hackathon Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>Build With Gemini Hackathon</h3>
+          <p class="cert-issuer">Google</p>
+          <div class="cert-meta">
+            <span>Hackathon</span>
+            <a href="https://drive.google.com/file/d/1E6fcW1mEu0atgFvauyRN21BJEbVCdJqj/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Certificate 4: Gemini Hack Days -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">GEMINI_HACK_DAYS.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=1NNRMsF3MvS_z_ouVHMf75hjaKYuT2yq_&sz=w1000"
+            alt="Gemini Hack Days Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>Gemini Hack Days</h3>
+          <p class="cert-issuer">Google</p>
+          <div class="cert-meta">
+            <span>Hackathon</span>
+            <a href="https://drive.google.com/file/d/1NNRMsF3MvS_z_ouVHMf75hjaKYuT2yq_/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Certificate 5: Breaking an LLM -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">BREAKING_AN_LLM.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=15eH1dTZ_AaD6dFKTmlOQkMqOysCZWcy1&sz=w1000"
+            alt="GDG Breaking an LLM Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>Breaking an LLM</h3>
+          <p class="cert-issuer">Google Developer Groups (GDG)</p>
+          <div class="cert-meta">
+            <span>Technical Session</span>
+            <a href="https://drive.google.com/file/d/15eH1dTZ_AaD6dFKTmlOQkMqOysCZWcy1/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
+      <!-- Certificate 6: YHills Internship Completion -->
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">YHILLS_INTERNSHIP.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="https://drive.google.com/thumbnail?id=1bLV_2UrsH-I8PmvLLzsI8wFLGJ7LQNhx&sz=w1000"
+            alt="YHills Internship Completion Certificate">
+        </div>
+        <div class="cert-body">
+          <h3>Internship Completion</h3>
+          <p class="cert-issuer">YHills</p>
+          <div class="cert-meta">
+            <span>Internship</span>
+            <a href="https://drive.google.com/file/d/1bLV_2UrsH-I8PmvLLzsI8wFLGJ7LQNhx/view" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>

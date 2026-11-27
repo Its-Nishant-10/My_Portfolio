@@ -88,30 +88,6 @@
   }
 }
 
-/* ==================== CAROUSEL ACTIVE CHANGE ANIMATION ==================== */
-.proj-card.is-switching,
-.cert-card.is-switching {
-  animation: cardPulse 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes cardPulse {
-  0% {
-    transform: scale(0.97);
-    box-shadow: 2px 2px 0 var(--dark);
-  }
-
-  50% {
-    transform: translate(-3px, -3px) scale(1.01);
-    box-shadow: 8px 8px 0 var(--yellow);
-  }
-
-  100% {
-    transform: scale(1);
-    box-shadow: var(--shadow);
-  }
-}
-
-
 /* ==================== SSH LOADER OVERLAY ==================== */
 .ssh-loader {
   position: fixed;

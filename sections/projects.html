@@ -1,129 +1,281 @@
-    <!-- ==================== SECTION 02: PROJECTS ==================== -->
-    <!-- HOW TO UPDATE: Duplicate an <article class="proj-card"> block inside #projects-grid (or uncomment PROJECT 04 TEMPLATE at the bottom).
-         Keep only Title + concise > PROBLEM line so cards stay compact. Carousel logic: js/ui.js | Styles: css/sections.css -->
-    <section id="projects" class="section">
-      <div class="section-bg-text">SELECTED</div>
-      <div class="container">
-        <div class="section-header">
-          <h2>Selected Projects <span class="section-num">02</span></h2>
-          <p class="section-sub">Real work &amp; real problems solved.</p>
+<!-- ==================== SECTION 02: PROJECTS ==================== -->
+<!-- HOW TO UPDATE: Duplicate an <article class="proj-card"> block inside #projects-grid.
+         Keep the solution concise. Image guidance: README.md | Carousel logic: js/ui.js -->
+<section id="projects" class="section">
+  <div class="section-bg-text">MY PROJECTS</div>
+  <div class="container">
+    <div class="section-header">
+      <h2>Selected Projects <span class="section-num">02</span></h2>
+      <p class="section-sub">Real work &amp; problems solved.</p>
+    </div>
+
+    <!-- Project scroll controls -->
+    <div class="proj-controls-row">
+      <span class="cert-count-badge" id="proj-counter">PROJECTS</span>
+      <div class="proj-controls-right">
+        <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="proj-github-corner-btn">
+          <i class="fa-brands fa-github"></i> My GitHub ↗
+        </a>
+        <div class="cert-nav-controls">
+          <button type="button" class="cert-nav-btn" id="proj-prev" aria-label="Scroll projects left"
+            aria-controls="projects-grid">←</button>
+          <button type="button" class="cert-nav-btn" id="proj-next" aria-label="Scroll projects right"
+            aria-controls="projects-grid">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid" tabindex="0" aria-label="Selected projects, scroll horizontally">
+
+      <!-- TOS-IC -->
+      <article class="proj-card" data-category="ai ml web all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">TOS_IC.PY</span>
+          <span class="proj-term-badge">★ FEATURED</span>
         </div>
 
-        <!-- Project Scroll Controls + Corner GitHub Button -->
-        <div class="proj-controls-row">
-          <span class="cert-count-badge" id="proj-counter">PROJECTS [01 / 03] · SCROLL →</span>
-          <div class="proj-controls-right">
-            <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="proj-github-corner-btn">
-              <i class="fa-brands fa-github"></i> More on GitHub ↗
-            </a>
-            <div class="cert-nav-controls">
-              <button type="button" class="cert-nav-btn" id="proj-prev" aria-label="Scroll projects left">←</button>
-              <button type="button" class="cert-nav-btn" id="proj-next" aria-label="Scroll projects right">→</button>
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/tos-ic.png" alt="TOS-IC Legal Intelligence Platform" loading="lazy" />
+          </div>
+
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>TOS-IC — Terms of Service Intelligence</h3>
+              <div class="project-meta">
+                <span class="year">2026</span>
+                <span class="category">AI / WEB</span>
+              </div>
+            </div>
+
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span>
+              Analyzes legal policies to uncover hidden clauses, privacy risks, and potential liabilities using
+              AI-powered insights.
+            </p>
+
+            <div class="proj-footer-row">
+              <div class="tech-row">
+                <span>Python</span>
+                <span>Streamlit</span>
+                <span>Gemini API</span>
+                <span>BeautifulSoup</span>
+                <span>PyPDF</span>
+                <span>CSS</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://its-tosic.streamlit.app/" target="_blank" rel="noopener"
+                  class="proj-btn proj-btn-live">↗
+                  Live</a>
+                <a href="https://github.com/Its-Nishant-10/TOS-IC" target="_blank" rel="noopener" class="proj-btn">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+              </div>
             </div>
           </div>
         </div>
+      </article>
 
-        <!-- Horizontal Project Scroll Track (Duplicate any <article class="proj-card"> to add more) -->
-        <div class="projects-grid" id="projects-grid" tabindex="0" aria-label="Projects horizontal list">
-          <article class="proj-card" data-category="ml web all">
-            <div class="proj-term-bar">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="proj-term-path">tos-ic.py</span>
-              <span class="proj-term-badge">★ FEATURED</span>
-            </div>
-            <div class="proj-rect-content">
-              <div class="proj-thumb">
-                <img src="contents/tos-ic.png" alt="TOS-ic" loading="lazy" />
-              </div>
-              <div class="proj-card-body">
-                <div class="proj-card-header">
-                  <h3>TOS-ic</h3>
-                  <div class="project-meta">
-                    <span class="year">2026</span><span class="category">AI / Web</span>
-                  </div>
-                </div>
-                <p class="proj-problem">
-                  <span class="problem-prefix">&gt; PROBLEM:</span> Long legal jargon masks serious data privacy risks.
-                </p>
-                <div class="proj-footer-row">
-                  <div class="tech-row">
-                    <span>Python</span><span>Streamlit</span>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://its-tosic.streamlit.app/" target="_blank" rel="noopener"
-                      class="proj-btn proj-btn-live">↗ Live</a>
-                    <a href="https://github.com/Its-Nishant-10/tos-ic" target="_blank" rel="noopener"
-                      class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
 
-          <article class="proj-card" data-category="automation all">
-            <div class="proj-term-bar">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="proj-term-path">invoice-bot.xaml</span>
-              <span class="proj-term-badge">★ FEATURED</span>
-            </div>
-            <div class="proj-rect-content">
-              <div class="proj-thumb">
-                <img src="contents/pdf_2.jpg" alt="Auto Invoice Generator UI" loading="lazy" />
-              </div>
-              <div class="proj-card-body">
-                <div class="proj-card-header">
-                  <h3>Auto Invoice Generator</h3>
-                  <div class="project-meta">
-                    <span class="year">2025</span><span class="category">RPA</span>
-                  </div>
-                </div>
-                <p class="proj-problem">
-                  <span class="problem-prefix">&gt; PROBLEM:</span> Manual invoice entry is slow and prone to errors.
-                </p>
-                <div class="proj-footer-row">
-                  <div class="tech-row">
-                    <span>UiPath</span><span>OCR</span><span>Regex</span>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/Its-Nishant-10/invoice_automation_pdf" target="_blank" rel="noopener"
-                      class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+      <!-- RELAY SUPPORT INTELLIGENCE -->
+      <article class="proj-card" data-category="ai ml fullstack all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">RELAY_SUPPORT.PY</span>
+          <span class="proj-term-badge">★ FEATURED</span>
+        </div>
 
-          <article class="proj-card" data-category="ml all">
-            <div class="proj-term-bar">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="proj-term-path">risk-ml.ipynb</span>
-              <span class="proj-term-badge wip">WIP</span>
-            </div>
-            <div class="proj-rect-content">
-              <div class="proj-thumb">
-                <img src="contents/diet_1.jpg" alt="ML Predictor" loading="lazy" />
-              </div>
-              <div class="proj-card-body">
-                <div class="proj-card-header">
-                  <h3>Disease Risk Predictor</h3>
-                  <div class="project-meta">
-                    <span class="year">2025–26</span><span class="category">ML</span>
-                  </div>
-                </div>
-                <p class="proj-problem">
-                  <span class="problem-prefix">&gt; PROBLEM:</span> No easy early warning tools for lifestyle health
-                  risks.
-                </p>
-                <div class="proj-footer-row">
-                  <div class="tech-row">
-                    <span>Python</span><span>Scikit-learn</span><span>Pandas</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/relay_1.jpg" alt="Relay Support Intelligence Dashboard" loading="lazy" />
+          </div>
 
-          <!--
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>Relay — Support Intelligence</h3>
+              <div class="project-meta">
+                <span class="year">2026</span>
+                <span class="category">AI / ML</span>
+              </div>
+            </div>
+
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span>
+              Classifies support tickets by category, priority, queue, and sentiment, routing uncertain cases for human
+              review.
+            </p>
+
+            <div class="proj-footer-row">
+              <div class="tech-row">
+                <span>Python</span>
+                <span>Scikit-learn</span>
+                <span>TF-IDF</span>
+                <span>Streamlit</span>
+                <span>FastAPI</span>
+                <span>Pytest</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://relay-support.streamlit.app/" target="_blank" rel="noopener"
+                  class="proj-btn proj-btn-live">↗ Live</a>
+                <a href="https://github.com/Its-Nishant-10/Relay_Support_Intelligence" target="_blank" rel="noopener"
+                  class="proj-btn">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- ARGUS -->
+      <article class="proj-card" data-category="ai ml fullstack all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">ARGUS_SIH.JS</span>
+          <span class="proj-term-badge wip">DEMO READY</span>
+        </div>
+
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/argus_1.jpg" alt="ARGUS Criminal Network Intelligence Platform" loading="lazy" />
+          </div>
+
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>ARGUS — Criminal Network Intelligence</h3>
+              <div class="project-meta">
+                <span class="year">2026</span>
+                <span class="category">AI / FULLSTACK</span>
+              </div>
+            </div>
+
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span>
+              Connects fragmented cybercrime complaints into criminal networks using AI-driven entity extraction and
+              graph analytics.
+            </p>
+
+            <div class="proj-footer-row">
+              <div class="tech-row">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>Neo4j</span>
+                <span>React</span>
+                <span>Solidity</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/Its-Nishant-10/Argus" target="_blank" rel="noopener" class="proj-btn">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- FINTWIN -->
+      <article class="proj-card" data-category="ai ml fullstack all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">FINTWIN.PY</span>
+          <span class="proj-term-badge">BUILT</span>
+        </div>
+
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/fintwin_1.jpg" alt="FinTwin Personal Finance Intelligence Dashboard" loading="lazy" />
+          </div>
+
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>FinTwin — Personal Finance Digital Twin</h3>
+              <div class="project-meta">
+                <span class="year">2026</span>
+                <span class="category">AI / FINTECH</span>
+              </div>
+            </div>
+
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span>
+              Creates a personal financial digital twin to analyze financial health and simulate future financial
+              scenarios.
+            </p>
+
+            <div class="proj-footer-row">
+              <div class="tech-row">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>PostgreSQL</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/Its-Nishant-10/Fin_Twin" target="_blank" rel="noopener" class="proj-btn">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+
+      <!-- INVOICE PDF AUTOMATION -->
+      <article class="proj-card" data-category="automation rpa all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">INVOICE_BOT.XAML</span>
+          <span class="proj-term-badge">COMPLETED</span>
+        </div>
+
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/invoice_1.jpg" alt="Invoice PDF Automation using UiPath" loading="lazy" />
+          </div>
+
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>Invoice PDF Automation</h3>
+              <div class="project-meta">
+                <span class="year">2025</span>
+                <span class="category">RPA</span>
+              </div>
+            </div>
+
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span>
+              Extracts and validates invoice data from PDFs using OCR and Regex, then generates organized Excel records
+              and reports.
+            </p>
+
+            <div class="proj-footer-row">
+              <div class="tech-row">
+                <span>UIPath</span>
+                <span>OCR / Regex</span>
+                <span>Excel</span>
+              </div>
+
+              <div class="project-links">
+                <a href="https://github.com/Its-Nishant-10/Invoice_PDF_Automation" target="_blank" rel="noopener"
+                  class="proj-btn">
+                  <i class="fa-brands fa-github"></i> Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+
+    <!--
           ==================== PROJECT 04 TEMPLATE (Uncomment & edit to add another project) ====================
           <article class="proj-card" data-category="all">
             <div class="proj-term-bar">
@@ -157,7 +309,6 @@
             </div>
           </article>
           -->
-        </div>
-      </div>
-    </section>
-
+  </div>
+  </div>
+</section>

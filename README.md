@@ -37,8 +37,8 @@ portfolio/
 │   ├── loader.html            # SSH connecting loader overlay & offline banner
 │   ├── hero.html              # Hero intro, profile.json card & terminal ticker
 │   ├── skills.html            # Tech stack terminal cards
-│   ├── projects.html          # Compact rectangular projects horizontal carousel
-│   ├── achievements.html      # 4-certificate horizontal scroll template
+│   ├── projects.html          # Responsive horizontal project carousel
+│   ├── achievements.html      # Responsive horizontal certificate carousel
 │   ├── activity.html          # Live GitHub, LeetCode & Codeforces stats
 │   ├── about.html             # About Me bio terminal & 9.76 CGPA facts table
 │   ├── connect.html           # Directory tree links & send_message.sh form
@@ -56,6 +56,18 @@ portfolio/
 ├── fonts/                     # Local Monocraft (.woff2 / .ttf)
 └── contents/                  # Favicon (NN), profile photo, project images & resume PDF
 ```
+
+## Image Sizes
+
+Use these export sizes for sharp images on desktop and phones:
+
+| Image | Recommended size | Display behavior |
+| --- | --- | --- |
+| Project screenshots | **1200 × 800 px** (3:2) | Cropped to fill the card; keep important details near the center. |
+| Certificates | **1200 × 1600 px** (portrait) | Entire image stays visible inside the preview. |
+| Profile photos | **1000 × 1000 px** (square) | Cropped to fill a square frame; keep your face centered. |
+
+Save project screenshots in `contents/` using the filenames in `sections/projects.html`, and certificate images using the filenames you set in `sections/achievements.html`. The page scales them down automatically; larger source images are fine, but these dimensions keep uploads reasonably sized.
 
 ---
 

@@ -80,6 +80,12 @@ document.addEventListener("click", (e) => {
 const sections = document.querySelectorAll("section[id]");
 const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
+document.querySelectorAll(".proj-thumb img, .cert-preview img").forEach((img) => {
+  const markMissing = () => img.parentElement?.classList.add("image-missing");
+  img.addEventListener("error", markMissing, { once: true });
+  if (img.complete && img.naturalWidth === 0) markMissing();
+});
+
 const navObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -184,51 +190,30 @@ filterBtns.forEach((btn) => {
   });
 });
 
-/* Carousel helper: smooth scroll + live [01 / N] counter + card switch animation */
-function setupCarousel(trackId, prevId, nextId, counterId, cardSelector, label) {
+function setupCarousel(trackId, prevId, nextId, cardSelector) {
   const track = document.getElementById(trackId);
   const prevBtn = document.getElementById(prevId);
   const nextBtn = document.getElementById(nextId);
-  const counterEl = document.getElementById(counterId);
   if (!track) return;
 
   const cards = Array.from(track.querySelectorAll(cardSelector));
-  const total = cards.length;
+  if (cards.length === 0) return;
 
-  function triggerSwitchAnim() {
-    cards.forEach((c) => {
-      c.classList.remove("is-switching");
-      void c.offsetWidth;
-      c.classList.add("is-switching");
-    });
+  function getCardStep() {
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    return cards[0].getBoundingClientRect().width + gap;
   }
 
-  function updateCounter() {
-    if (!counterEl || total === 0) return;
-    const cardWidth = (cards[0]?.offsetWidth || 300) + 24;
-    const idx = Math.min(total, Math.max(1, Math.round(track.scrollLeft / cardWidth) + 1));
-    const pad = (n) => String(n).padStart(2, "0");
-    counterEl.textContent = `${label} [${pad(idx)} / ${pad(total)}] · SCROLL →`;
+  function scrollToCard(direction) {
+    track.scrollBy({ left: direction * getCardStep(), behavior: "smooth" });
   }
 
-  prevBtn?.addEventListener("click", () => {
-    const step = (cards[0]?.offsetWidth || 320) + 24;
-    track.scrollBy({ left: -step, behavior: "smooth" });
-    triggerSwitchAnim();
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    const step = (cards[0]?.offsetWidth || 320) + 24;
-    track.scrollBy({ left: step, behavior: "smooth" });
-    triggerSwitchAnim();
-  });
-
-  track.addEventListener("scroll", updateCounter, { passive: true });
-  updateCounter();
+  prevBtn?.addEventListener("click", () => scrollToCard(-1));
+  nextBtn?.addEventListener("click", () => scrollToCard(1));
 }
 
-setupCarousel("projects-grid", "proj-prev", "proj-next", "proj-counter", ".proj-card", "PROJECTS");
-setupCarousel("cert-track", "cert-prev", "cert-next", "cert-counter", ".cert-card", "CERTIFICATES");
+setupCarousel("projects-grid", "proj-prev", "proj-next", ".proj-card");
+setupCarousel("cert-track", "cert-prev", "cert-next", ".cert-card");
 
 /* Contact terminal message form handler (opens mailto draft) */
 const msgForm = document.getElementById("connect-msg-form");
