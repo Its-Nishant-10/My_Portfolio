@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Hard neo-brutalist drop shadow -->
+  <rect x="8" y="8" width="52" height="52" fill="#121212" />
+  <!-- Main Terminal Lime tile -->
+  <rect x="4" y="4" width="52" height="52" fill="#B8FF01" stroke="#121212" stroke-width="4" />
+  <!-- Top terminal accent bar -->
+  <rect x="4" y="4" width="52" height="10" fill="#121212" />
+  <circle cx="11" cy="9" r="2" fill="#B8FF01" />
+  <circle cx="17" cy="9" r="2" fill="#3B82F6" />
+  <circle cx="23" cy="9" r="2" fill="#FFFFFF" />
+  <!-- Bold blocky NN monogram -->
+  <path d="M12 48V22h5l7 14V22h5v26h-5l-7-14v14h-5zm20 0V22h5l7 14V22h5v26h-5l-7-14v14h-5z" fill="#121212" />
+</svg>

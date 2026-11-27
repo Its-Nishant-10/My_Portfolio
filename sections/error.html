@@ -1,0 +1,81 @@
+<!-- ==================== STANDALONE ERROR PAGE (sections/error.html) ==================== -->
+<!-- Access directly via: sections/error.html or sections/error.html?code=404&reason=Not+Found -->
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connection Error — Nishant Nahar</title>
+  <link rel="icon" type="image/svg+xml" href="../contents/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+
+<body class="error-page-body">
+  <main class="error-page-wrap">
+    <div class="error-term-card">
+      <div class="term-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="term-title">ssh_diagnostics.log</span>
+        <span class="err-hdr-badge">EXIT 1</span>
+      </div>
+
+      <div class="error-term-body">
+        <div class="error-badge-row">
+          <span class="error-code-pill" id="err-code">ERR_503</span>
+          <span class="error-status-pill">[CONNECTION_INTERRUPTED]</span>
+        </div>
+
+        <h1 class="error-title">CONNECTION FAILED.</h1>
+
+        <div class="error-log-box">
+          <div class="error-log-meta">
+            <span>HOST: nishant.dev</span>
+            <span>PORT: 22</span>
+            <span>FALLBACK: READY</span>
+          </div>
+          <p><span class="ep-prompt">$</span> ssh guest@nishant.dev -p 22</p>
+          <p id="err-reason"><span class="ep-warn">[WARN]</span> Something failed to load or the requested route was not found.</p>
+          <p><span class="ep-ok">[INFO]</span> Core portfolio files &amp; contact links remain accessible below.</p>
+        </div>
+
+        <div class="error-actions">
+          <a href="../index.html" class="btn btn-primary err-btn-main">↻ Retry &amp; Go Home</a>
+          <div class="error-sub-actions">
+            <a href="../contents/nishant_resume.pdf" download="Nishant_Nahar_Resume.pdf" class="btn">Resume ↓</a>
+            <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="btn">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="mailto:nishantnahar2006@gmail.com" class="btn">Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const reason = params.get("reason");
+    if (code) {
+      document.getElementById("err-code").textContent = "ERR_" + code.replace(/[^a-zA-Z0-9_-]/g, "");
+    }
+    if (reason) {
+      const el = document.getElementById("err-reason");
+      el.innerHTML = "";
+      const tag = document.createElement("span");
+      tag.className = "ep-warn";
+      tag.textContent = "[WARN] ";
+      el.appendChild(tag);
+      el.appendChild(document.createTextNode(reason));
+    }
+  </script>
+</body>
+
+</html>

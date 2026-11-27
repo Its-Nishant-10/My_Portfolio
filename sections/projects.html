@@ -1,0 +1,163 @@
+    <!-- ==================== SECTION 02: PROJECTS ==================== -->
+    <!-- HOW TO UPDATE: Duplicate an <article class="proj-card"> block inside #projects-grid (or uncomment PROJECT 04 TEMPLATE at the bottom).
+         Keep only Title + concise > PROBLEM line so cards stay compact. Carousel logic: js/ui.js | Styles: css/sections.css -->
+    <section id="projects" class="section">
+      <div class="section-bg-text">SELECTED</div>
+      <div class="container">
+        <div class="section-header">
+          <h2>Selected Projects <span class="section-num">02</span></h2>
+          <p class="section-sub">Real work &amp; real problems solved.</p>
+        </div>
+
+        <!-- Project Scroll Controls + Corner GitHub Button -->
+        <div class="proj-controls-row">
+          <span class="cert-count-badge" id="proj-counter">PROJECTS [01 / 03] · SCROLL →</span>
+          <div class="proj-controls-right">
+            <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="proj-github-corner-btn">
+              <i class="fa-brands fa-github"></i> More on GitHub ↗
+            </a>
+            <div class="cert-nav-controls">
+              <button type="button" class="cert-nav-btn" id="proj-prev" aria-label="Scroll projects left">←</button>
+              <button type="button" class="cert-nav-btn" id="proj-next" aria-label="Scroll projects right">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Project Scroll Track (Duplicate any <article class="proj-card"> to add more) -->
+        <div class="projects-grid" id="projects-grid" tabindex="0" aria-label="Projects horizontal list">
+          <article class="proj-card" data-category="ml web all">
+            <div class="proj-term-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="proj-term-path">tos-ic.py</span>
+              <span class="proj-term-badge">★ FEATURED</span>
+            </div>
+            <div class="proj-rect-content">
+              <div class="proj-thumb">
+                <img src="contents/tos-ic.png" alt="TOS-ic" loading="lazy" />
+              </div>
+              <div class="proj-card-body">
+                <div class="proj-card-header">
+                  <h3>TOS-ic</h3>
+                  <div class="project-meta">
+                    <span class="year">2026</span><span class="category">AI / Web</span>
+                  </div>
+                </div>
+                <p class="proj-problem">
+                  <span class="problem-prefix">&gt; PROBLEM:</span> Long legal jargon masks serious data privacy risks.
+                </p>
+                <div class="proj-footer-row">
+                  <div class="tech-row">
+                    <span>Python</span><span>Streamlit</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://its-tosic.streamlit.app/" target="_blank" rel="noopener"
+                      class="proj-btn proj-btn-live">↗ Live</a>
+                    <a href="https://github.com/Its-Nishant-10/tos-ic" target="_blank" rel="noopener"
+                      class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card" data-category="automation all">
+            <div class="proj-term-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="proj-term-path">invoice-bot.xaml</span>
+              <span class="proj-term-badge">★ FEATURED</span>
+            </div>
+            <div class="proj-rect-content">
+              <div class="proj-thumb">
+                <img src="contents/pdf_2.jpg" alt="Auto Invoice Generator UI" loading="lazy" />
+              </div>
+              <div class="proj-card-body">
+                <div class="proj-card-header">
+                  <h3>Auto Invoice Generator</h3>
+                  <div class="project-meta">
+                    <span class="year">2025</span><span class="category">RPA</span>
+                  </div>
+                </div>
+                <p class="proj-problem">
+                  <span class="problem-prefix">&gt; PROBLEM:</span> Manual invoice entry is slow and prone to errors.
+                </p>
+                <div class="proj-footer-row">
+                  <div class="tech-row">
+                    <span>UiPath</span><span>OCR</span><span>Regex</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://github.com/Its-Nishant-10/invoice_automation_pdf" target="_blank" rel="noopener"
+                      class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card" data-category="ml all">
+            <div class="proj-term-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="proj-term-path">risk-ml.ipynb</span>
+              <span class="proj-term-badge wip">WIP</span>
+            </div>
+            <div class="proj-rect-content">
+              <div class="proj-thumb">
+                <img src="contents/diet_1.jpg" alt="ML Predictor" loading="lazy" />
+              </div>
+              <div class="proj-card-body">
+                <div class="proj-card-header">
+                  <h3>Disease Risk Predictor</h3>
+                  <div class="project-meta">
+                    <span class="year">2025–26</span><span class="category">ML</span>
+                  </div>
+                </div>
+                <p class="proj-problem">
+                  <span class="problem-prefix">&gt; PROBLEM:</span> No easy early warning tools for lifestyle health
+                  risks.
+                </p>
+                <div class="proj-footer-row">
+                  <div class="tech-row">
+                    <span>Python</span><span>Scikit-learn</span><span>Pandas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!--
+          ==================== PROJECT 04 TEMPLATE (Uncomment & edit to add another project) ====================
+          <article class="proj-card" data-category="all">
+            <div class="proj-term-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="proj-term-path">project-04.js</span>
+              <span class="proj-term-badge">NEW</span>
+            </div>
+            <div class="proj-rect-content">
+              <div class="proj-thumb">
+                <img src="contents/portfolio.png" alt="Project 04" loading="lazy" />
+              </div>
+              <div class="proj-card-body">
+                <div class="proj-card-header">
+                  <h3>Project Title 04</h3>
+                  <div class="project-meta">
+                    <span class="year">2026</span><span class="category">Web</span>
+                  </div>
+                </div>
+                <p class="proj-problem">
+                  <span class="problem-prefix">&gt; PROBLEM:</span> Short one-line problem statement here.
+                </p>
+                <div class="proj-footer-row">
+                  <div class="tech-row">
+                    <span>Tech 1</span><span>Tech 2</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          -->
+        </div>
+      </div>
+    </section>
+

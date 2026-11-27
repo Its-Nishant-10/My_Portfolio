@@ -1,0 +1,408 @@
+/* Overlays & Utilities: Back-to-top, Terminal Ticker, SSH Loader, Error Page & Stickers */
+.back-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--tr);
+  z-index: 800;
+  color: var(--dark);
+}
+
+.back-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-top:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+  background: var(--neo-pink);
+}
+
+
+/* ==================== TERMINAL TICKER BAR ==================== */
+.term-ticker {
+  background: var(--dark);
+  color: #fff;
+  border-top: var(--border);
+  border-bottom: var(--border);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.term-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: termTicker 24s linear infinite;
+}
+
+.term-ticker:hover .term-ticker-track {
+  animation-play-state: paused;
+}
+
+.term-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.tt-item {
+  font-family: var(--head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tt-prompt {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+@keyframes termTicker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================== CAROUSEL ACTIVE CHANGE ANIMATION ==================== */
+.proj-card.is-switching,
+.cert-card.is-switching {
+  animation: cardPulse 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardPulse {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  50% {
+    transform: translate(-3px, -3px) scale(1.01);
+    box-shadow: 8px 8px 0 var(--yellow);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: var(--shadow);
+  }
+}
+
+
+/* ==================== SSH LOADER OVERLAY ==================== */
+.ssh-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  background-image:
+    radial-gradient(rgba(18, 18, 18, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, #e2e0d8 1px, transparent 1px),
+    linear-gradient(#e2e0d8 1px, transparent 1px);
+  background-size: 36px 36px, 108px 108px, 108px 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.ssh-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ssh-loader-card {
+  width: 100%;
+  max-width: 560px;
+  border: var(--border);
+  background: var(--dark);
+  box-shadow: 8px 8px 0 var(--dark);
+  overflow: hidden;
+}
+
+.ssh-loader-card .term-header {
+  background: var(--yellow);
+  border-bottom: var(--border);
+}
+
+.ssh-loader-card .term-title {
+  color: var(--dark);
+}
+
+.ssh-skip-btn {
+  font-family: var(--head);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  background: var(--card);
+  color: var(--dark);
+  border: 2px solid var(--dark);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.ssh-skip-btn:hover {
+  background: var(--dark);
+  color: var(--yellow);
+}
+
+.ssh-loader-body {
+  padding: 22px 20px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ssh-line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ssh-line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ssh-p {
+  color: var(--yellow);
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.ssh-ok {
+  color: var(--yellow);
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+/* ==================== SEPARATE ERROR PAGE (error.html) ==================== */
+.error-page-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.error-page-wrap {
+  width: 100%;
+  max-width: 680px;
+}
+
+.error-term-card {
+  border: var(--border);
+  background: var(--card);
+  box-shadow: 8px 8px 0 var(--dark);
+  overflow: hidden;
+}
+
+.error-term-card .term-header {
+  background: var(--yellow);
+  border-bottom: var(--border);
+}
+
+.error-term-card .term-title {
+  color: var(--dark);
+  padding-right: 0;
+}
+
+.err-hdr-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--dark);
+  color: var(--yellow);
+  padding: 2px 8px;
+  border: 2px solid var(--dark);
+}
+
+.error-term-body {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.error-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.error-code-pill {
+  font-family: var(--head);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  background: var(--dark);
+  color: var(--yellow);
+  border: var(--border);
+}
+
+.error-status-pill {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--neo-blue);
+}
+
+.error-title {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(38px, 6.5vw, 60px);
+  line-height: 0.96;
+  color: var(--dark);
+  text-shadow: 4px 4px 0 var(--yellow);
+  margin: 0;
+}
+
+.error-log-box {
+  background: var(--dark);
+  color: #e5e5e5;
+  border: var(--border);
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.error-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #444;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--yellow);
+}
+
+.ep-prompt,
+.ep-ok {
+  color: var(--yellow);
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.ep-warn {
+  color: #ff70a6;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+.error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.err-btn-main {
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.error-sub-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.error-sub-actions .btn {
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 540px) {
+  .error-sub-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.sticker {
+  position: absolute;
+  padding: 8px 16px;
+  background: var(--neo-pink);
+  color: #fff;
+  border: var(--border);
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 4px 4px 0 var(--dark);
+  z-index: 10;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.sticker-top-right {
+  top: -20px;
+  right: -20px;
+  transform: rotate(15deg);
+  background: var(--neo-blue);
+}
+
+.sticker-bottom-left {
+  bottom: -10px;
+  left: -30px;
+  transform: rotate(-10deg);
+  background: var(--neo-orange);
+}
+
+.fact-item {
+  transition: var(--tr);
+}
+
+.fact-item:hover {
+  background: var(--bg);
+  transform: translateX(8px);
+  box-shadow: -8px 0 0 var(--neo-pink);
+}
+
+.about-photo-frame:hover {
+  transform: rotate(3deg) scale(1.02);
+  box-shadow: 12px 12px 0 var(--neo-blue);
+}
+
+.marquee-wrap:hover .marquee-content {
+  animation-play-state: paused;
+}

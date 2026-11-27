@@ -1,0 +1,130 @@
+    <!-- ==================== SECTION 06: CONTACT (TERMINAL TREE) ==================== -->
+    <section id="contact" class="section">
+      <div class="section-bg-text">CONNECT</div>
+      <div class="container">
+        <div class="section-header">
+          <h2>Let's Connect <span class="section-num">06</span></h2>
+          <p class="section-sub">
+            Open to internships, freelance, or just a good conversation about
+            code.
+          </p>
+        </div>
+
+        <!-- Connect Grid: Terminal Tree (left) + Send Message Terminal (right) -->
+        <div class="connect-grid">
+          <!-- 1) Terminal Directory Tree Contact Box (Update hrefs & labels below) -->
+          <div class="connect-tree-window">
+            <div class="term-header">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="term-title">~/connect</span>
+            </div>
+
+            <div class="connect-tree-body">
+              <div class="tree-cmd-line">
+                <span class="tree-prompt">user@nishant:~$</span>
+                <span class="tree-cmd">tree ./connect</span>
+              </div>
+              <div class="tree-root">./connect</div>
+
+              <div class="tree-list">
+                <!-- Branch 1: Resume PDF -->
+                <a href="contents/nishant_resume.pdf" download="Nishant_Nahar_Resume.pdf"
+                  class="tree-node tree-node-highlight">
+                  <span class="tree-branch">├──</span>
+                  <span class="tree-tag">[PDF]</span>
+                  <span class="tree-name">resume.pdf</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Download ↓</span>
+                </a>
+
+                <!-- Branch 2: Email -->
+                <a href="mailto:nishantnahar2006@gmail.com" class="tree-node">
+                  <span class="tree-branch">├──</span>
+                  <span class="tree-tag">[MAIL]</span>
+                  <span class="tree-name">nishantnahar2006@gmail.com</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Email ↗</span>
+                </a>
+
+                <!-- Branch 3: GitHub -->
+                <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="tree-node">
+                  <span class="tree-branch">├──</span>
+                  <span class="tree-tag">[GIT]</span>
+                  <span class="tree-name">github.com/Its-Nishant-10</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Open ↗</span>
+                </a>
+
+                <!-- Branch 4: LinkedIn -->
+                <a href="https://www.linkedin.com/in/nishantnahar2006" target="_blank" rel="noopener" class="tree-node">
+                  <span class="tree-branch">├──</span>
+                  <span class="tree-tag">[IN]</span>
+                  <span class="tree-name">linkedin.com/in/nishantnahar2006</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Open ↗</span>
+                </a>
+
+                <!-- Branch 5: LeetCode -->
+                <a href="https://leetcode.com/u/its_nishant/" target="_blank" rel="noopener" class="tree-node">
+                  <span class="tree-branch">├──</span>
+                  <span class="tree-tag">[LC]</span>
+                  <span class="tree-name">leetcode.com/u/its_nishant</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Open ↗</span>
+                </a>
+
+                <!-- Branch 6: Codeforces (Last branch uses └──) -->
+                <a href="https://codeforces.com/profile/yours_nishant" target="_blank" rel="noopener" class="tree-node">
+                  <span class="tree-branch">└──</span>
+                  <span class="tree-tag">[CF]</span>
+                  <span class="tree-name">codeforces.com/profile/yours_nishant</span>
+                  <span class="tree-dots"></span>
+                  <span class="tree-action">Open ↗</span>
+                </a>
+              </div>
+
+              <div class="tree-summary">
+                <span>6 links, 0 dead ends</span>
+                <span class="tree-cursor">█</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2) Terminal Message Form (Opens mailto draft; or add Formspree/Web3Forms action URL) -->
+          <div class="connect-msg-window">
+            <div class="term-header">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="term-title">send_message.sh</span>
+            </div>
+
+            <form class="connect-msg-form" id="connect-msg-form">
+              <div class="tree-cmd-line">
+                <span class="tree-prompt">user@nishant:~$</span>
+                <span class="tree-cmd">./send_message.sh</span>
+              </div>
+
+              <div class="msg-field">
+                <label for="msg-name">&gt; NAME:</label>
+                <input type="text" id="msg-name" name="name" placeholder="Your name" required />
+              </div>
+
+              <div class="msg-field">
+                <label for="msg-email">&gt; EMAIL:</label>
+                <input type="email" id="msg-email" name="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="msg-field">
+                <label for="msg-body">&gt; MESSAGE:</label>
+                <textarea id="msg-body" name="message" rows="4" placeholder="Write your message here..."
+                  required></textarea>
+              </div>
+
+              <div class="msg-form-footer">
+                <button type="submit" class="btn btn-primary msg-submit-btn">Send Message ↗</button>
+                <span class="msg-status" id="msg-status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,26 @@
+  <!-- ==================== SSH CONNECTING LOADER OVERLAY ==================== -->
+  <div class="ssh-loader" id="ssh-loader" role="status" aria-label="Connecting to portfolio">
+    <div class="ssh-loader-card">
+      <div class="term-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span class="term-title">ssh guest@nishant.dev</span>
+        <button type="button" class="ssh-skip-btn" id="ssh-skip">Skip [ESC]</button>
+      </div>
+      <div class="ssh-loader-body">
+        <p class="ssh-line" data-step="1"><span class="ssh-p">$</span> ssh guest@nishant.dev -p 22</p>
+        <p class="ssh-line" data-step="2"><span class="ssh-ok">[OK]</span> Resolving host portfolio...</p>
+        <p class="ssh-line" data-step="3"><span class="ssh-ok">[OK]</span> Handshake complete (SpaceMono/TLS 1.3)</p>
+        <p class="ssh-line" data-step="4"><span class="ssh-ok">[OK]</span> Mounting ~/projects ~/achievements ~/connect</p>
+        <p class="ssh-line" data-step="5"><span class="ssh-p">&gt;</span> Welcome, visitor. Launching UI... <span class="blink">█</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Offline / Load Error Banner (Links to separate sections/error.html) -->
+  <div class="net-error-banner" id="net-error-banner" role="alert" style="display: none">
+    <span><strong>[WARN]</strong> Some live data couldn't load (offline or API limit).</span>
+    <div class="net-error-actions">
+      <a href="sections/error.html?code=503&reason=Live+API+stats+could+not+be+loaded" class="net-dismiss-btn">Error Page ↗</a>
+      <button type="button" class="net-retry-btn" id="net-retry-all">↻ Retry</button>
+      <button type="button" class="net-dismiss-btn" id="net-dismiss" aria-label="Dismiss warning">✕</button>
+    </div>

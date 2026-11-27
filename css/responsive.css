@@ -1,0 +1,436 @@
+/* Responsive Breakpoints: Tablet (<= 900px) & Phone (<= 600px) */
+@media (max-width: 900px) {
+
+  .hero-grid,
+  .skills-blocks,
+  .about-grid,
+  .activity-grid,
+  .connect-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #hero {
+    padding: 40px 16px;
+    min-height: auto;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+  }
+
+  .hstat:nth-child(2) {
+    border-right: none;
+  }
+
+  .hstat:nth-child(1),
+  .hstat:nth-child(2) {
+    border-bottom: var(--border);
+  }
+
+  .activity-grid,
+  .connect-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-card {
+    flex: 0 0 88%;
+    min-width: 320px;
+  }
+
+  .cert-card {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    flex-direction: column;
+    border-bottom: var(--border);
+    box-shadow: 0 6px 0 var(--dark);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 14px 20px;
+    border-bottom: var(--border);
+    font-size: 0.9rem;
+  }
+
+  .hamburger {
+    display: flex;
+    padding: 8px;
+  }
+
+  .about-photo-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-photo-frame {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .photo-caption {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .about-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .fact-item {
+    grid-template-columns: 1fr;
+  }
+
+  .fact-label {
+    border-right: none;
+    border-bottom: var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-inner {
+    padding: 0 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 11.5vw, 56px);
+    text-shadow: 3px 3px 0 var(--yellow);
+  }
+
+  .hero-accent {
+    -webkit-text-stroke: 2px var(--dark);
+    text-shadow: 4px 4px 0 var(--neo-blue);
+  }
+
+  .hero-cmd-line {
+    font-size: 0.74rem;
+  }
+
+  .hero-sys-tag {
+    font-size: 0.65rem;
+    padding: 4px 8px;
+  }
+
+  .hero-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    margin-bottom: 16px;
+    box-shadow: 4px 4px 0 var(--dark);
+  }
+
+  .hero-role {
+    font-size: 0.8rem;
+  }
+
+  .hero-tagline {
+    font-size: 0.95rem;
+  }
+
+  .hero-cta {
+    gap: 10px;
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+
+  .hide-on-mobile {
+    display: none;
+  }
+
+  .sticker-top-right {
+    top: -12px;
+    right: 6px;
+    font-size: 0.68rem;
+    padding: 4px 9px;
+  }
+
+  .sticker-bottom-left {
+    bottom: -10px;
+    left: 6px;
+    font-size: 0.68rem;
+    padding: 4px 9px;
+  }
+
+  .profile-json {
+    padding: 12px;
+    font-size: 0.74rem;
+    overflow-x: auto;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .bg-symbol-mark {
+    font-size: 1.25rem !important;
+    opacity: 0.55;
+  }
+
+  .section-header h2 {
+    font-size: 1.25rem;
+    padding: 6px 14px;
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+  }
+
+  .term-cmd-tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+
+  .marquee-wrap {
+    font-size: 1.1rem;
+    padding: 12px 0;
+    margin: 24px 0;
+    transform: rotate(-1deg) scale(1.01);
+  }
+
+  .marquee-content {
+    gap: 28px;
+    padding-left: 28px;
+  }
+
+  .marquee-item {
+    gap: 28px;
+  }
+
+  .marquee-item span {
+    font-size: 1.4rem;
+  }
+
+  .projects-grid {
+    padding: 6px 4px 14px;
+    gap: 14px;
+  }
+
+  .proj-card {
+    flex: 0 0 86%;
+    min-width: 260px;
+  }
+
+  .proj-rect-content {
+    grid-template-columns: 1fr;
+  }
+
+  .proj-thumb {
+    border-right: none;
+    border-bottom: var(--border);
+    height: 150px;
+    min-height: 150px;
+  }
+
+  .proj-card-body {
+    padding: 14px;
+  }
+
+  .proj-card-header h3 {
+    font-size: 0.95rem;
+  }
+
+  .cert-scroll-track {
+    padding: 6px 4px 16px;
+    gap: 14px;
+  }
+
+  .cert-card {
+    flex: 0 0 84%;
+    min-width: 240px;
+    max-width: 300px;
+  }
+
+  .cert-count-badge {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+  }
+
+  .proj-github-corner-btn {
+    font-size: 0.7rem;
+    padding: 6px 10px;
+  }
+
+  .about-chips {
+    display: none;
+  }
+
+  .about-headline {
+    font-size: 1.7rem;
+    margin-bottom: 20px;
+  }
+
+  .about-facts {
+    font-size: 0.85rem;
+  }
+
+  .contact-item {
+    padding: 16px;
+    min-height: 80px;
+  }
+
+  .other-works-tag {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+
+  .connect-tree-body {
+    padding: 16px 12px;
+  }
+
+  .tree-node {
+    padding: 10px 8px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .tree-dots {
+    display: none;
+  }
+
+  .tree-action {
+    margin-left: auto;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+  }
+
+  .tree-tag {
+    min-width: 48px;
+  }
+
+  .footer-grid {
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+
+  footer {
+    padding: 48px 0 28px;
+  }
+
+  .footer-info {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .stat-big {
+    font-size: 1.8rem;
+  }
+
+  .stat-big-sm {
+    font-size: 1.3rem;
+  }
+
+  .activity-card {
+    padding: 16px;
+  }
+
+  .activity-github .activity-card-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .activity-github .activity-label {
+    font-size: 0.68rem;
+    margin-bottom: 6px;
+  }
+
+  .activity-github .gh-graph-wrap {
+    padding-bottom: 4px;
+  }
+
+  .activity-github .gh-graph-calendar {
+    min-width: 460px;
+    max-height: 86px;
+    object-fit: cover;
+    object-position: right;
+  }
+
+  .activity-github .stat-pills {
+    margin-top: 8px !important;
+  }
+
+  .activity-github .spill {
+    padding: 5px 8px;
+  }
+
+  .activity-github .spill strong {
+    font-size: 1.15rem;
+  }
+
+  .stat-pills {
+    gap: 8px;
+  }
+
+  .spill {
+    padding: 8px 6px;
+  }
+
+  .cf-info-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .connect-tree-body,
+  .connect-msg-form {
+    padding: 16px 12px;
+  }
+
+  .tree-node {
+    padding: 10px 8px;
+    font-size: 0.74rem;
+    gap: 6px;
+  }
+
+  .tree-dots {
+    display: none;
+  }
+
+  .tree-action {
+    margin-left: auto;
+    font-size: 0.65rem;
+    padding: 3px 8px;
+  }
+
+  .tree-tag {
+    min-width: 46px;
+    font-size: 0.68rem;
+  }
+
+  .back-top {
+    width: 42px;
+    height: 42px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+

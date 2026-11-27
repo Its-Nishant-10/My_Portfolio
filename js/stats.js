@@ -1,70 +1,9 @@
+/* Live Coding Stats & Error Handling: LeetCode, Codeforces, GitHub & Offline Banner */
 "use strict";
 
-const scrollBar = document.getElementById("scroll-bar");
-function updateScrollBar() {
-  const scrolled = window.scrollY;
-  const total = document.documentElement.scrollHeight - window.innerHeight;
-  if (scrollBar) scrollBar.style.width = `${(scrolled / total) * 100}%`;
-}
-window.addEventListener("scroll", updateScrollBar, { passive: true });
+window.initPortfolioStats = function () {
 
-const backTop = document.getElementById("back-top");
-window.addEventListener(
-  "scroll",
-  () => {
-    backTop?.classList.toggle("show", window.scrollY > 500);
-  },
-  { passive: true },
-);
-
-const hamburger = document.getElementById("hamburger");
-const navLinks = document.getElementById("nav-links");
-
-hamburger?.addEventListener("click", () => {
-  hamburger.classList.toggle("open");
-  navLinks.classList.toggle("open");
-  hamburger.setAttribute("aria-expanded", navLinks.classList.contains("open"));
-});
-
-navLinks?.querySelectorAll("a").forEach((a) => {
-  a.addEventListener("click", () => {
-    hamburger.classList.remove("open");
-    navLinks.classList.remove("open");
-    hamburger.setAttribute("aria-expanded", "false");
-  });
-});
-
-document.addEventListener("click", (e) => {
-  if (!hamburger?.contains(e.target) && !navLinks?.contains(e.target)) {
-    hamburger?.classList.remove("open");
-    navLinks?.classList.remove("open");
-  }
-});
-
-const sections = document.querySelectorAll("section[id]");
-const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach((a) => a.classList.remove("active"));
-        const active = document.querySelector(
-          `.nav-links a[href="#${entry.target.id}"]`,
-        );
-        active?.classList.add("active");
-      }
-    });
-  },
-  { rootMargin: "-50% 0px -45% 0px" },
-);
-
-sections.forEach((s) => navObserver.observe(s));
-
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-(async function loadLeetCode() {
+async function loadLeetCode() {
   const USERNAME = "its_nishant";
 
   const loadingEl = document.getElementById("lc-loading");
@@ -75,14 +14,19 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   const mediumEl = document.getElementById("lc-medium");
   const hardEl = document.getElementById("lc-hard");
 
+  if (loadingEl) loadingEl.style.display = "block";
+  if (statsEl) statsEl.style.display = "none";
+  if (errorEl) errorEl.style.display = "none";
+
+  /* LeetCode API endpoints (in priority order; update USERNAME above if needed) */
   const ENDPOINTS = [
     {
-      url: `https://leetcode-stats-api.herokuapp.com/${USERNAME}`,
+      url: `https://leetcode-api-faisalshohag.vercel.app/${USERNAME}`,
       parse: (j) => ({
         total: j.totalSolved,
-        easy: j.easySolved,
-        medium: j.mediumSolved,
-        hard: j.hardSolved,
+        easy: j.easySolved ?? 0,
+        medium: j.mediumSolved ?? 0,
+        hard: j.hardSolved ?? 0,
         rank: j.ranking ?? null,
       }),
       check: (j) => typeof j.totalSolved === "number",
@@ -97,6 +41,17 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         rank: j.ranking ?? null,
       }),
       check: (j) => typeof (j.solvedProblem ?? j.totalSolved) === "number",
+    },
+    {
+      url: `https://leetcode-stats-api.herokuapp.com/${USERNAME}`,
+      parse: (j) => ({
+        total: j.totalSolved,
+        easy: j.easySolved ?? 0,
+        medium: j.mediumSolved ?? 0,
+        hard: j.hardSolved ?? 0,
+        rank: j.ranking ?? null,
+      }),
+      check: (j) => typeof j.totalSolved === "number",
     },
   ];
 
@@ -119,8 +74,9 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   }
 
   if (!stats) {
-    loadingEl.style.display = "none";
-    errorEl.style.display = "block";
+    if (loadingEl) loadingEl.style.display = "none";
+    if (errorEl) errorEl.style.display = "flex";
+    showNetBanner();
     return;
   }
 
@@ -147,9 +103,9 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   loadingEl.style.display = "none";
   statsEl.style.display = "flex";
-})();
+}
 
-(async function loadCodeforces() {
+async function loadCodeforces() {
   const CF_HANDLE = "yours_nishant";
 
   const cfLoading = document.getElementById("cf-loading");
@@ -193,7 +149,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   if (!infoData || infoData.status !== "OK" || !infoData.result?.[0]) {
     hide(cfLoading);
-    show(cfError);
+    if (cfError) cfError.style.display = "flex";
+    showNetBanner();
     return;
   }
 
@@ -248,67 +205,24 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   hide(cfLoading);
   show(cfStats);
-})();
+}
 
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".proj-card");
-
-const initialActiveFilter =
-  document.querySelector(".filter-btn.active")?.dataset.filter || "all";
-projectCards.forEach((card) => {
-  if (card.dataset.category.includes(initialActiveFilter)) {
-    card.style.display = "flex";
-  } else {
-    card.style.display = "none";
-  }
-});
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterBtns.forEach((b) => b.classList.remove("active"));
-
-    btn.classList.add("active");
-
-    const filterValue = btn.dataset.filter;
-
-    projectCards.forEach((card) => {
-      if (
-        filterValue === "all" ||
-        card.dataset.category.includes(filterValue)
-      ) {
-        card.style.display = "flex";
-
-        card.style.opacity = "0";
-        setTimeout(() => {
-          card.style.transition = "opacity 0.3s ease";
-          card.style.opacity = "1";
-        }, 50);
-      } else {
-        card.style.display = "none";
-      }
-    });
-  });
-});
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-      }
-    });
-  },
-  { threshold: 0.15 },
-);
-
-document.querySelectorAll(".section").forEach((section) => {
-  revealObserver.observe(section);
-});
-
-(async function loadGitHubStats() {
+async function loadGitHubStats() {
   const USERNAME = "Its-Nishant-10";
   const reposEl = document.getElementById("gh-repos");
   const starsEl = document.getElementById("gh-stars");
+  const ghChartWrap = document.getElementById("gh-graph-wrap");
+  const ghChartImg = document.getElementById("gh-chart-img");
+  const ghError = document.getElementById("gh-error");
+
+  if (ghChartImg && !ghChartImg.dataset.bound) {
+    ghChartImg.dataset.bound = "1";
+    ghChartImg.addEventListener("error", () => {
+      if (ghChartWrap) ghChartWrap.style.display = "none";
+      if (ghError) ghError.style.display = "flex";
+      showNetBanner();
+    });
+  }
 
   try {
     const res = await fetch(`https://api.github.com/users/${USERNAME}`);
@@ -330,5 +244,51 @@ document.querySelectorAll(".section").forEach((section) => {
   } catch (e) {
     if (reposEl) reposEl.textContent = "—";
     if (starsEl) starsEl.textContent = "—";
+    if (ghError) ghError.style.display = "flex";
+    showNetBanner();
   }
-})();
+}
+
+/* Global Offline / Load Error Banner & Retry Controls */
+const netBanner = document.getElementById("net-error-banner");
+let netDismissed = false;
+
+function showNetBanner() {
+  if (netBanner && !netDismissed) {
+    netBanner.style.display = "flex";
+  }
+}
+
+function retryAllStats() {
+  netDismissed = false;
+  if (netBanner) netBanner.style.display = "none";
+  const ghWrap = document.getElementById("gh-graph-wrap");
+  const ghErr = document.getElementById("gh-error");
+  const ghImg = document.getElementById("gh-chart-img");
+  if (ghWrap) ghWrap.style.display = "";
+  if (ghErr) ghErr.style.display = "none";
+  if (ghImg) ghImg.src = `https://ghchart.rshah.org/121212/Its-Nishant-10?t=${Date.now()}`;
+  loadGitHubStats();
+  loadLeetCode();
+  loadCodeforces();
+}
+
+document.getElementById("net-dismiss")?.addEventListener("click", () => {
+  netDismissed = true;
+  if (netBanner) netBanner.style.display = "none";
+});
+document.getElementById("net-retry-all")?.addEventListener("click", retryAllStats);
+document.getElementById("gh-retry")?.addEventListener("click", retryAllStats);
+document.getElementById("lc-retry")?.addEventListener("click", loadLeetCode);
+document.getElementById("cf-retry")?.addEventListener("click", loadCodeforces);
+
+window.addEventListener("offline", showNetBanner);
+window.addEventListener("online", retryAllStats);
+if (!navigator.onLine) showNetBanner();
+
+loadLeetCode();
+loadCodeforces();
+loadGitHubStats();
+
+
+};

@@ -1,116 +1,82 @@
-# `POST` /porfolio
+# Nishant Nahar — Developer Portfolio
 
-> A personal space showcasing my skills and growth
+> **B.Tech CSE (3rd Year) @ KIIT · 9.76 CGPA (till 4th Sem)**  
+> Automation (UiPath RPA) · Machine Learning · Competitive Programming (C++ / DSA) · Full-Stack Web
 
-```http
-HTTP/1.1 200 OK
-Content-Type: portfolio/website
-```
-
-## Description
-It relies on a strict Neo-Brutalist design system to communicate technical proficiency, aesthetics, and personality.
-Showing all my achievements and work
+[![GitHub](https://img.shields.io/badge/GitHub-Its--Nishant--10-121212?style=for-the-badge&logo=github&logoColor=B8FF01)](https://github.com/Its-Nishant-10)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nishantnahar2006-3B82F6?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nishantnahar2006)
+[![LeetCode](https://img.shields.io/badge/LeetCode-its__nishant-B8FF01?style=for-the-badge&logo=leetcode&logoColor=121212)](https://leetcode.com/u/its_nishant/)
+[![Email](https://img.shields.io/badge/Email-nishantnahar2006%40gmail.com-121212?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nishantnahar2006@gmail.com)
 
 ---
 
-## Endpoints
+## Featured Projects
 
-### `GET` /features
-Returns the feature set.
-
-# 🏗 THE DESIGN SYSTEM
-
-## The Base
-- Heavy **3px black borders**
-- Stark **high-contrast palette**
-- Continuous **slanted blueprint grid** background
-
-## The Interaction
-- Tactile, engineered feel
-- Responsive interface behavior
-- Aggressive **shadow elevation on hover**
-- Sharp transitions (no soft easing)
+| Project | Stack | Problem Solved | Links |
+| :--- | :--- | :--- | :--- |
+| **TOS-ic** | Python, Streamlit | Summarizes long legal jargon into clear, actionable data privacy risks. | [Live](https://its-tosic.streamlit.app/) · [Code](https://github.com/Its-Nishant-10/tos-ic) |
+| **Auto Invoice Generator** | UiPath RPA, OCR, Regex | Automates slow, error-prone manual PDF invoice entry into Excel reports. | [Code](https://github.com/Its-Nishant-10/invoice_automation_pdf) |
+| **Disease Risk Predictor** *(WIP)* | Python, Scikit-learn, Pandas | Provides early-warning lifestyle health risk predictions from simple inputs. | — |
 
 ---
 
-# ⚡ THE TECH STACK
+## Tech Stack & Design System
 
-## HTML5
-- Semantic structure
-- SEO-optimized markup
-- Accessible hierarchy
-
-## Vanilla CSS3
-- Custom grid architectures
-- Neo-Brutalist design system
-- No frameworks or preprocessors
-
-## Vanilla JavaScript
-- Navigation logic
-- Dynamic filtering
-- Real-time API data fetching
+- **Core**: Vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** — zero frameworks or build steps required.
+- **Design System**: **Warm Paper & Terminal Lime** Neo-Brutalism
+  - Canvas: `#F4F3EE` · Card Surface: `#FFFFFF` · Ink & Terminal Surface: `#121212`
+  - Primary Accent: `#B8FF01` (Terminal Lime) · Secondary Accent: `#3B82F6` (Electric Blue)
+- **Typography**:
+  - **Syne** (Hero Display), **Space Mono** (Headings, Badges & UI Labels), **JetBrains Mono** (Body, Terminal Code & Watermarks)
+- **Live Integrations (`js/stats.js`)**:
+  - **GitHub**: Public repos, aggregated stars, and contribution graph (`ghchart.rshah.org`)
+  - **LeetCode**: Total solved, Easy/Med/Hard breakdown, and global rank (with multi-endpoint fallback)
+  - **Codeforces**: Rating, max rating, contests, and difficulty breakdown
 
 ---
 
-### `GET` /stack
-Returns the technology stack.
+## Modular Project Architecture
 
-**💻 Languages & 🎨 Styling**
+Every section, stylesheet, and script is separated into its own file so updates are fast and isolated:
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
-
-
-### `POST` /run
-Run the project.
-
-**Request**
-# 📡 LIVE DATA INTEGRATIONS
-## Activity Section (Live APIs)
-
-### GitHub Stats
-- Real-time repository count
-- Total stars aggregated dynamically
-- Contribution calendar via:
-  - https://ghchart.rshah.org
-
-### LeetCode Progress
-- Total problems solved
-- Difficulty breakdown:
-  - Easy
-  - Medium
-  - Hard
-
-### Codeforces Stats
-- Live rating
-- Rank
-- Problem-solving distribution
-
-**Response**
-```http
-HTTP/1.1 200 OK
+```text
+portfolio/
+├── index.html                 # Lightweight entry shell mounting sections/*.html
+├── style.css                  # CSS manifest importing css/*.css
+├── sections/
+│   ├── loader.html            # SSH connecting loader overlay & offline banner
+│   ├── hero.html              # Hero intro, profile.json card & terminal ticker
+│   ├── skills.html            # Tech stack terminal cards
+│   ├── projects.html          # Compact rectangular projects horizontal carousel
+│   ├── achievements.html      # 4-certificate horizontal scroll template
+│   ├── activity.html          # Live GitHub, LeetCode & Codeforces stats
+│   ├── about.html             # About Me bio terminal & 9.76 CGPA facts table
+│   ├── connect.html           # Directory tree links & send_message.sh form
+│   ├── footer.html            # Terminal tree footer & live IST clock
+│   └── error.html             # Standalone diagnostics error page (ERR_503 / 404)
+├── css/
+│   ├── base.css               # Fonts, theme tokens, reset, navbar, hero & blueprint rails
+│   ├── sections.css           # Styles for all portfolio sections & footer
+│   ├── overlays.css           # SSH loader, ticker, error.html & utilities
+│   └── responsive.css         # Tablet (<= 900px) & phone (<= 600px) layouts
+├── js/
+│   ├── includes.js            # Fetches sections/*.html and initializes UI & Stats
+│   ├── ui.js                  # SSH loader, navbar, IST clock, carousels & contact form
+│   └── stats.js               # Live API fetchers, retry controls & offline handling
+├── fonts/                     # Local Monocraft (.woff2 / .ttf)
+└── contents/                  # Favicon (NN), profile photo, project images & resume PDF
 ```
 
 ---
 
-## Headers
-| Key | Value |
-|---|---|
-| `X-Author` | `Nishant Nahar` |
-| `X-Contributing` | `Pull requests are welcome. For major changes, please open an…` |
+## Running Locally
 
+Because `js/includes.js` loads `sections/*.html` using `fetch()`, run the site over a local HTTP server (instead of opening `file://` directly):
 
-## Errors
-| Code | Meaning |
-|---|---|
-| `200` | OK |
-| `418` | I'm a teapot, not a bug |
-| `500` | Open an issue |
+```bash
+# Option 1: Node
+npx serve .
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Its-Nishant-10) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/nishantnahar2006) [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nishantnahar2006@gmail.com )
----
-<div align="center">
-  <a href="https://github.com/Its-Nishant-10" target="_blank">
-    <img src="https://img.shields.io/badge/Follow_on_GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub" />
-  </a>
-</div>
+# Option 2: Python
+python -m http.server 8000
+```
