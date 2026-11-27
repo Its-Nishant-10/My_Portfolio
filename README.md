@@ -10,16 +10,6 @@
 
 ---
 
-## Featured Projects
-
-| Project | Stack | Problem Solved | Links |
-| :--- | :--- | :--- | :--- |
-| **TOS-ic** | Python, Streamlit | Summarizes long legal jargon into clear, actionable data privacy risks. | [Live](https://its-tosic.streamlit.app/) · [Code](https://github.com/Its-Nishant-10/tos-ic) |
-| **Auto Invoice Generator** | UiPath RPA, OCR, Regex | Automates slow, error-prone manual PDF invoice entry into Excel reports. | [Code](https://github.com/Its-Nishant-10/invoice_automation_pdf) |
-| **Disease Risk Predictor** *(WIP)* | Python, Scikit-learn, Pandas | Provides early-warning lifestyle health risk predictions from simple inputs. | — |
-
----
-
 ## Tech Stack & Design System
 
 - **Core**: Vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** — zero frameworks or build steps required.
