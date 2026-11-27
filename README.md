@@ -61,13 +61,21 @@ portfolio/
 
 Use these export sizes for sharp images on desktop and phones:
 
-| Image | Recommended size | Display behavior |
-| --- | --- | --- |
-| Project screenshots | **1200 × 800 px** (3:2) | Cropped to fill the card; keep important details near the center. |
-| Certificates | **1200 × 1600 px** (portrait) | Entire image stays visible inside the preview. |
-| Profile photos | **1000 × 1000 px** (square) | Cropped to fill a square frame; keep your face centered. |
+| Image               | Recommended size              | Display behavior                                                                           |
+| ------------------- | ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Project screenshots | **1200 × 800 px** (3:2)       | Fit inside a full-width frame with a 10 px white inset; the full screenshot stays visible. |
+| Certificates        | **1200 × 1600 px** (portrait) | Entire image stays visible inside the preview.                                             |
+| Profile photos      | **1000 × 1000 px** (square)   | Cropped to fill a square frame; keep your face centered.                                   |
 
-Save project screenshots in `contents/` using the filenames in `sections/projects.html`, and certificate images using the filenames you set in `sections/achievements.html`. The page scales them down automatically; larger source images are fine, but these dimensions keep uploads reasonably sized.
+Save project screenshots in `contents/` and use the exact path in `sections/projects.html`. If a project has no screenshot, use the white `.repo-preview` card pattern instead and update its repository URL, title, description, and technology tags. For certificates, copy a complete card in `sections/achievements.html`, add the image path and descriptive `alt` text, then update the issuer, type, and View URL. The page scales images down automatically; larger source images work, but the recommended sizes keep uploads reasonably sized.
+
+## Updating Projects and Certificates
+
+- Add project cards inside `#projects-grid` in `sections/projects.html`; add certificates inside `#cert-track` in `sections/achievements.html`.
+- Both section files include commented copy-ready HTML templates near the bottom, with image and no-image examples.
+- Keep each card's existing class structure. The section styles in `css/sections.css` define the card, image frame, and white GitHub share-card appearance.
+- `css/responsive.css` controls how many cards fit at tablet and phone widths. `js/ui.js` connects the previous/next buttons to each track, so preserve the track and button IDs.
+- For projects, keep `data-category` as space-separated terms and include `all`. Update it if you use or add category filter buttons.
 
 ---
 

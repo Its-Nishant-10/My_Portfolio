@@ -1,6 +1,12 @@
 <!-- ==================== SECTION 02: PROJECTS ==================== -->
-<!-- HOW TO UPDATE: Duplicate an <article class="proj-card"> block inside #projects-grid.
-         Keep the solution concise. Image guidance: README.md | Carousel logic: js/ui.js -->
+<!--
+  ADD A PROJECT: Copy one complete .proj-card inside #projects-grid, then update its title,
+  year/category, summary, technologies, links, and data-category tokens.
+  For a photo, add it under contents/ and update .proj-thumb img (3:2 image, shown with a white inset).
+  Without a photo, use the .repo-preview card pattern with the project's real repo URL, summary, and tech tags.
+  Keep the projects-grid and navigation button IDs unchanged; js/ui.js uses them for carousel scrolling.
+  Copy-ready photo and no-photo examples are documented in the template comment at the bottom of this file.
+-->
 <section id="projects" class="section">
   <div class="section-bg-text">MY PROJECTS</div>
   <div class="container">
@@ -25,6 +31,7 @@
       </div>
     </div>
 
+    <!-- Keep every project as a direct card child so the carousel can measure and scroll by card. -->
     <div class="projects-grid" id="projects-grid" tabindex="0" aria-label="Selected projects, scroll horizontally">
 
       <!-- TOS-IC -->
@@ -37,7 +44,7 @@
 
         <div class="proj-rect-content">
           <div class="proj-thumb">
-            <img src="contents/tos-ic.png" alt="TOS-IC Legal Intelligence Platform" loading="lazy" />
+            <img src="contents/tosic.png" alt="TOS-IC Legal Intelligence Platform" loading="lazy" />
           </div>
 
           <div class="proj-card-body">
@@ -89,7 +96,7 @@
 
         <div class="proj-rect-content">
           <div class="proj-thumb">
-            <img src="contents/relay_1.jpg" alt="Relay Support Intelligence Dashboard" loading="lazy" />
+            <img src="contents/relay_support.png" alt="Relay Support Intelligence Dashboard" loading="lazy" />
           </div>
 
           <div class="proj-card-body">
@@ -140,8 +147,20 @@
         </div>
 
         <div class="proj-rect-content">
-          <div class="proj-thumb">
-            <img src="contents/argus_1.jpg" alt="ARGUS Criminal Network Intelligence Platform" loading="lazy" />
+          <div class="proj-thumb repo-preview">
+            <a href="https://github.com/Its-Nishant-10/Argus" target="_blank" rel="noopener" class="repo-preview-link"
+              aria-label="View the ARGUS GitHub repository">
+              <span class="repo-preview-header">
+                <span class="repo-preview-title"><strong>Argus</strong><small>Its-Nishant-10 / Argus</small></span>
+                <i class="fa-brands fa-github repo-preview-github" aria-hidden="true"></i>
+              </span>
+              <span class="repo-preview-description">Turns fragmented cybercrime reports into connected criminal
+                networks.</span>
+              <span class="repo-preview-footer">
+                <span class="repo-preview-topics"><span>Python</span><span>FastAPI</span><span>Neo4j</span></span>
+                <span class="repo-preview-action">View repo ↗</span>
+              </span>
+            </a>
           </div>
 
           <div class="proj-card-body">
@@ -188,8 +207,20 @@
         </div>
 
         <div class="proj-rect-content">
-          <div class="proj-thumb">
-            <img src="contents/fintwin_1.jpg" alt="FinTwin Personal Finance Intelligence Dashboard" loading="lazy" />
+          <div class="proj-thumb repo-preview">
+            <a href="https://github.com/Its-Nishant-10/Fin_Twin" target="_blank" rel="noopener"
+              class="repo-preview-link" aria-label="View the FinTwin GitHub repository">
+              <span class="repo-preview-header">
+                <span class="repo-preview-title"><strong>FinTwin</strong><small>Its-Nishant-10 / Fin_Twin</small></span>
+                <i class="fa-brands fa-github repo-preview-github" aria-hidden="true"></i>
+              </span>
+              <span class="repo-preview-description">A personal finance digital twin for exploring financial health and
+                future scenarios.</span>
+              <span class="repo-preview-footer">
+                <span class="repo-preview-topics"><span>Python</span><span>React</span><span>PostgreSQL</span></span>
+                <span class="repo-preview-action">View repo ↗</span>
+              </span>
+            </a>
           </div>
 
           <div class="proj-card-body">
@@ -235,8 +266,21 @@
         </div>
 
         <div class="proj-rect-content">
-          <div class="proj-thumb">
-            <img src="contents/invoice_1.jpg" alt="Invoice PDF Automation using UiPath" loading="lazy" />
+          <div class="proj-thumb repo-preview">
+            <a href="https://github.com/Its-Nishant-10/Invoice_PDF_Automation" target="_blank" rel="noopener"
+              class="repo-preview-link" aria-label="View the Invoice PDF Automation GitHub repository">
+              <span class="repo-preview-header">
+                <span class="repo-preview-title"><strong>Invoice PDF Automation</strong><small>Its-Nishant-10 /
+                    Invoice_PDF_Automation</small></span>
+                <i class="fa-brands fa-github repo-preview-github" aria-hidden="true"></i>
+              </span>
+              <span class="repo-preview-description">Extracts and validates invoice data, then organizes it into Excel
+                records and reports.</span>
+              <span class="repo-preview-footer">
+                <span class="repo-preview-topics"><span>UiPath</span><span>OCR</span><span>Excel</span></span>
+                <span class="repo-preview-action">View repo ↗</span>
+              </span>
+            </a>
           </div>
 
           <div class="proj-card-body">
@@ -276,39 +320,64 @@
 
 
     <!--
-          ==================== PROJECT 04 TEMPLATE (Uncomment & edit to add another project) ====================
-          <article class="proj-card" data-category="all">
-            <div class="proj-term-bar">
-              <div class="dots"><span></span><span></span><span></span></div>
-              <span class="proj-term-path">project-04.js</span>
-              <span class="proj-term-badge">NEW</span>
-            </div>
-            <div class="proj-rect-content">
-              <div class="proj-thumb">
-                <img src="contents/portfolio.png" alt="Project 04" loading="lazy" />
-              </div>
-              <div class="proj-card-body">
-                <div class="proj-card-header">
-                  <h3>Project Title 04</h3>
-                  <div class="project-meta">
-                    <span class="year">2026</span><span class="category">Web</span>
-                  </div>
-                </div>
-                <p class="proj-problem">
-                  <span class="problem-prefix">&gt; PROBLEM:</span> Short one-line problem statement here.
-                </p>
-                <div class="proj-footer-row">
-                  <div class="tech-row">
-                    <span>Tech 1</span><span>Tech 2</span>
-                  </div>
-                  <div class="project-links">
-                    <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
-                  </div>
-                </div>
+      ADD A PROJECT
+      1. Copy the complete photo-version article below into #projects-grid, before its closing </div>.
+      2. Replace every example value: file label, badge, title, year, category, summary, tech, and URLs.
+      3. Save a 3:2 screenshot in contents/ and set its exact path and descriptive alt text.
+      4. Set data-category to space-separated terms and include "all"; preserve the class names and IDs.
+      5. For a project without an image, replace only the .proj-thumb block with the no-photo block below.
+      Add or remove .project-links anchors to match the links this project actually has; add a Live anchor if useful.
+
+      PHOTO VERSION — copy the whole article:
+      <article class="proj-card" data-category="web all">
+        <div class="proj-term-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="proj-term-path">PROJECT_FILE.JS</span>
+          <span class="proj-term-badge">BUILT</span>
+        </div>
+        <div class="proj-rect-content">
+          <div class="proj-thumb">
+            <img src="contents/project-image.png" alt="Screenshot of Project Name" loading="lazy" />
+          </div>
+          <div class="proj-card-body">
+            <div class="proj-card-header">
+              <h3>Project Name</h3>
+              <div class="project-meta">
+                <span class="year">2026</span><span class="category">Web</span>
               </div>
             </div>
-          </article>
-          -->
+            <p class="proj-problem">
+              <span class="problem-prefix">&gt; SOLUTION:</span> One sentence explaining what the project does.
+            </p>
+            <div class="proj-footer-row">
+              <div class="tech-row"><span>Tech 1</span><span>Tech 2</span></div>
+              <div class="project-links">
+                <a href="https://github.com/USERNAME/REPOSITORY" target="_blank" rel="noopener"
+                  class="proj-btn"><i class="fa-brands fa-github"></i> Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      NO-PHOTO VERSION — use this instead of the .proj-thumb containing an <img>:
+      <div class="proj-thumb repo-preview">
+        <a href="https://github.com/USERNAME/REPOSITORY" target="_blank" rel="noopener"
+          class="repo-preview-link" aria-label="View Project Name on GitHub">
+          <span class="repo-preview-header">
+            <span class="repo-preview-title">
+              <strong>Project Name</strong><small>USERNAME / REPOSITORY</small>
+            </span>
+            <i class="fa-brands fa-github repo-preview-github" aria-hidden="true"></i>
+          </span>
+          <span class="repo-preview-description">Short project summary.</span>
+          <span class="repo-preview-footer">
+            <span class="repo-preview-topics"><span>Tech 1</span><span>Tech 2</span></span>
+            <span class="repo-preview-action">View repo ↗</span>
+          </span>
+        </a>
+      </div>
+    -->
   </div>
   </div>
 </section>

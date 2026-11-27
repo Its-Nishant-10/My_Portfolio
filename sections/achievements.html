@@ -1,8 +1,11 @@
 <!-- ==================== SECTION 03: ACHIEVEMENTS ==================== -->
-<!-- HOW TO UPDATE: Edit each <article class="cert-card"> below.
-         To add a certificate image, replace the <i class="fa-solid ..."> + <span> block inside .cert-preview with:
-         <img src="contents/your-cert.jpg" alt="Certificate Title" loading="lazy" />
-         Image guidance: README.md | Carousel logic: js/ui.js -->
+<!--
+  ADD AN ACHIEVEMENT: Copy one complete .cert-card inside #cert-track.
+  Update the filename label, preview image and alt text, title, issuer, type, and View link.
+  Store local certificate images in contents/; use a portrait 3:4 image so the whole certificate stays visible.
+  Keep #cert-track and the cert-prev/cert-next IDs unchanged; js/ui.js uses them for scrolling.
+  A complete copy-ready card, including a no-image option, is in the template comment after the track.
+-->
 <section id="achievements" class="section">
   <div class="section-bg-text">CERTIFICATES</div>
   <div class="container">
@@ -21,6 +24,7 @@
       </div>
     </div>
 
+    <!-- Each certificate is one direct child card; keep this track ID for the carousel controls. -->
     <div class="cert-scroll-track" id="cert-track" tabindex="0"
       aria-label="Certificates and achievements, scroll horizontally">
 
@@ -151,5 +155,39 @@
 
     </div>
 
+    <!--
+      ADD AN ACHIEVEMENT
+      1. Copy the complete article below into #cert-track, before its closing </div>.
+      2. Update the filename label, image path and alt text, title, issuer, type, and evidence URL.
+      3. Put local images in contents/; use a portrait image. The preview keeps the full certificate visible.
+      4. Keep .cert-card and the track/button IDs unchanged so the carousel still works.
+      5. If there is no image, replace the .cert-preview image with the icon-and-label version below.
+
+      PHOTO VERSION — copy the whole article:
+      <article class="cert-card">
+        <div class="cert-card-top">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="cert-id">CERTIFICATE_FILE.pdf</span>
+        </div>
+        <div class="cert-preview">
+          <img src="contents/certificate-image.jpg" alt="Certificate for Achievement Name" loading="lazy" />
+        </div>
+        <div class="cert-body">
+          <h3>Achievement Name</h3>
+          <p class="cert-issuer">Issuing Organization</p>
+          <div class="cert-meta">
+            <span>Certificate Type</span>
+            <a href="https://example.com/certificate" class="cert-link"
+              target="_blank" rel="noopener noreferrer">View ↗</a>
+          </div>
+        </div>
+      </article>
+
+      NO-IMAGE VERSION — replace the whole .cert-preview with this block:
+      <div class="cert-preview">
+        <i class="fa-solid fa-award" aria-hidden="true"></i>
+        <span>ISSUER<br />CERTIFICATE</span>
+      </div>
+    -->
   </div>
 </section>

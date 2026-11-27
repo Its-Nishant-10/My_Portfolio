@@ -1,6 +1,6 @@
 /* Responsive Breakpoints: Tablet (<= 900px) & Phone (<= 600px) */
+/* The first breakpoint stacks major grids and adapts navigation/project tracks for tablets. */
 @media (max-width: 900px) {
-
   .hero-grid,
   .skills-blocks,
   .about-grid,
@@ -46,6 +46,7 @@
     width: 100%;
   }
 
+  /* At widths up to 900px, prioritize one wide project card per scroll step. */
   .projects-grid {
     padding: 8px 4px 14px;
   }
@@ -118,6 +119,7 @@
   }
 }
 
+/* Phone-only spacing and typography refinements. */
 @media (max-width: 600px) {
   .nav-inner {
     padding: 0 16px;
@@ -258,13 +260,14 @@
   }
 
   .proj-card-body {
-    padding: 14px;
+    padding: 12px;
   }
 
   .proj-card-header h3 {
     font-size: 0.95rem;
   }
 
+  /* Keep project content readable on phones; the track remains horizontally scrollable. */
   .proj-card {
     flex-basis: 86%;
     min-width: 260px;
@@ -465,3 +468,9 @@
   }
 }
 
+/* Use two cards per view between the three-card desktop and one-card tablet layouts. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .proj-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}

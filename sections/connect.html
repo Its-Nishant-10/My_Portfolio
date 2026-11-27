@@ -1,4 +1,5 @@
 <!-- ==================== SECTION 06: CONTACT (TERMINAL TREE) ==================== -->
+<!-- Update contact and social URLs in the tree. The message form is handled by js/ui.js. -->
 <section id="contact" class="section">
   <div class="section-bg-text">CONNECT</div>
   <div class="container">
@@ -11,7 +12,7 @@
 
     <!-- Connect Grid: Terminal Tree (left) + Send Message Terminal (right) -->
     <div class="connect-grid">
-      <!-- 1) Terminal Directory Tree Contact Box (Update hrefs & labels below) -->
+      <!-- Update each href and its visible label together when changing a contact destination. -->
       <div class="connect-tree-window">
         <div class="term-header">
           <div class="dots"><span></span><span></span><span></span></div>
@@ -20,15 +21,14 @@
 
         <div class="connect-tree-body">
           <div class="tree-cmd-line">
-            <span class="tree-prompt">user@nishant:~$</span>
+            <span class="tree-prompt">user@its_nishant:~$</span>
             <span class="tree-cmd">tree ./connect</span>
           </div>
           <div class="tree-root">./connect</div>
 
           <div class="tree-list">
             <!-- Branch 1: Resume PDF -->
-            <a href="contents/nishant_resume.pdf" download="Nishant_Nahar_Resume.pdf"
-              class="tree-node tree-node-highlight">
+            <a href="contents/resume.pdf" download="Nishant_Nahar_Resume.pdf" class="tree-node tree-node-highlight">
               <span class="tree-branch">├──</span>
               <span class="tree-tag">[PDF]</span>
               <span class="tree-name">resume.pdf</span>
@@ -57,26 +57,26 @@
             <!-- Branch 4: LinkedIn -->
             <a href="https://www.linkedin.com/in/nishantnahar2006" target="_blank" rel="noopener" class="tree-node">
               <span class="tree-branch">├──</span>
-              <span class="tree-tag">[IN]</span>
+              <span class="tree-tag">[LIN]</span>
               <span class="tree-name">linkedin.com/in/nishantnahar2006</span>
               <span class="tree-dots"></span>
               <span class="tree-action">Open ↗</span>
             </a>
 
-            <!-- Branch 5: LeetCode -->
-            <a href="https://leetcode.com/u/its_nishant/" target="_blank" rel="noopener" class="tree-node">
+            <!-- Branch 5: Instagram -->
+            <a href="https://www.instagram.com/its.nishant.10/" target="_blank" rel="noopener" class="tree-node">
               <span class="tree-branch">├──</span>
-              <span class="tree-tag">[LC]</span>
-              <span class="tree-name">leetcode.com/u/its_nishant</span>
+              <span class="tree-tag">[IG]</span>
+              <span class="tree-name">instagram.com/its.nishant.10</span>
               <span class="tree-dots"></span>
               <span class="tree-action">Open ↗</span>
             </a>
 
-            <!-- Branch 6: Codeforces (Last branch uses └──) -->
-            <a href="https://codeforces.com/profile/yours_nishant" target="_blank" rel="noopener" class="tree-node">
+            <!-- Branch 6: Twitter / X (Last branch) -->
+            <a href="https://x.com/yours_nishant" target="_blank" rel="noopener" class="tree-node">
               <span class="tree-branch">└──</span>
-              <span class="tree-tag">[CF]</span>
-              <span class="tree-name">codeforces.com/profile/yours_nishant</span>
+              <span class="tree-tag">[X]</span>
+              <span class="tree-name">x.com/yours_nishant</span>
               <span class="tree-dots"></span>
               <span class="tree-action">Open ↗</span>
             </a>
@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <!-- 2) Terminal Message Form (Opens mailto draft; or add Formspree/Web3Forms action URL) -->
+      <!-- js/ui.js opens a prefilled mailto draft on submit; connect a form service here to replace that flow. -->
       <div class="connect-msg-window">
         <div class="term-header">
           <div class="dots"><span></span><span></span><span></span></div>

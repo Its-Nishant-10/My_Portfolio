@@ -2,24 +2,24 @@
 
 /* ==================== THEME TOKENS (Warm Paper & Terminal Lime) ==================== */
 :root {
-  --bg: #F4F3EE;
+  --bg: #f4f3ee;
   /* Warm off-white canvas */
-  --card: #FFFFFF;
+  --card: #ffffff;
   /* Card surface */
   --dark: #121212;
   /* Terminal surface, ink & hard borders */
   --text-dark: #121212;
-  --tint: #EAE8E1;
+  --tint: #eae8e1;
   /* Subtle warm tint */
-  --yellow: #B8FF01;
+  --yellow: #b8ff01;
   /* Primary Accent: Terminal Lime */
-  --neo-pink: #3B82F6;
+  --neo-pink: #3b82f6;
   /* Secondary Accent: Electric Blue */
-  --neo-blue: #3B82F6;
+  --neo-blue: #3b82f6;
   /* Secondary Accent: Electric Blue */
-  --neo-green: #B8FF01;
+  --neo-green: #b8ff01;
   /* Terminal Lime */
-  --neo-orange: #B8FF01;
+  --neo-orange: #b8ff01;
   /* Terminal Lime */
   --border: 3px solid #121212;
   --shadow: 5px 5px 0 #121212;
@@ -28,10 +28,11 @@
   --tr: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --mono: "JetBrains Mono", monospace;
   --head: "Space Mono", "JetBrains Mono", monospace;
-  --neo-yellow-bright: #B8FF01;
+  --neo-yellow-bright: #b8ff01;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -50,6 +51,7 @@
   padding: 0;
 }
 
+/* Global document defaults, typography, focus states, and shared scroll behavior. */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -158,6 +160,7 @@ img {
   background: var(--neo-pink);
 }
 
+/* Scroll progress indicator; JavaScript updates its width as the page moves. */
 .scroll-bar {
   position: fixed;
   top: 0;
@@ -169,6 +172,7 @@ img {
   border-right: var(--border);
 }
 
+/* Shared width and vertical rhythm for all section partials. */
 .container {
   max-width: var(--w);
   margin: 0 auto;
@@ -308,6 +312,7 @@ h1:hover {
   -webkit-text-stroke: 2px var(--dark);
 }
 
+/* Reusable section headings and call-to-action buttons. */
 .section-header {
   margin-bottom: 40px;
   text-align: center;
@@ -381,6 +386,7 @@ h1:hover {
   background: var(--yellow);
 }
 
+/* Sticky navigation and its desktop/mobile menu controls. */
 #navbar {
   position: sticky;
   top: 0;
@@ -465,6 +471,7 @@ h1:hover {
   background: var(--dark);
 }
 
+/* Hero intro columns, profile stats, and primary actions. */
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 0.8fr;
@@ -472,7 +479,7 @@ h1:hover {
   align-items: center;
 }
 
-.hero-grid > * {
+.hero-grid>* {
   min-width: 0;
 }
 
@@ -667,7 +674,6 @@ h1:hover {
   color: var(--yellow);
 }
 
-
 /* ==================== WIDE DESKTOP OUTER RAILS & CORNER MARKERS ==================== */
 @media (min-width: 1460px) {
   main {
@@ -720,4 +726,3 @@ h1:hover {
     right: calc(50% - 692px);
   }
 }
-

@@ -1,4 +1,5 @@
 /* Section Styles: Skills, Projects, Achievements, Activity, About, Connect & Footer */
+/* Skills cards and pills are edited in sections/skills.html. */
 .skills-blocks {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -140,14 +141,15 @@
   box-shadow: 6px 6px 0 var(--dark);
 }
 
+/* Projects: three cards fit above 1100px; remaining cards scroll and snap horizontally. */
 .projects-grid {
   display: flex;
-  gap: 24px;
+  gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
-  padding: 8px 6px 14px;
+  padding: 8px 0 14px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -158,8 +160,8 @@
 }
 
 .proj-card {
-  flex: 0 0 calc((100% - 24px) / 2);
-  min-width: 460px;
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 0;
   scroll-snap-align: start;
   border: var(--border);
   background: #fff;
@@ -182,7 +184,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: var(--yellow);
   color: var(--dark);
   border-bottom: var(--border);
@@ -225,32 +227,159 @@
   flex: 1;
 }
 
+/* Keep project media at 3:2. Real images and GitHub preview cards share this full-width frame. */
 .proj-thumb {
   position: relative;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
   border-bottom: var(--border);
   background: #f5f5f5;
   overflow: hidden;
   min-height: 0;
 }
 
+/* White share-style fallback for projects without a screenshot; content is supplied in projects.html. */
+.repo-preview-link {
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  margin: 10px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 18px;
+  color: #24292f;
+  text-align: left;
+  text-decoration: none;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 31, 36, 0.1);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.repo-preview-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    #6f42c1 0 56%,
+    #f1e05a 56% 82%,
+    #f34b2b 82%
+  );
+}
+
+.repo-preview-link:hover {
+  border-color: #8c959f;
+  box-shadow: 0 8px 20px rgba(27, 31, 36, 0.16);
+}
+
+.repo-preview-link:focus-visible {
+  outline: 3px solid var(--neo-blue);
+  outline-offset: 2px;
+}
+
+.repo-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.repo-preview-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.repo-preview-title strong {
+  color: #0969da;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.repo-preview-title small {
+  color: #57606a;
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+
+.repo-preview-github {
+  flex: 0 0 auto;
+  color: #57606a;
+  font-size: 1.45rem;
+}
+
+.repo-preview-description {
+  display: -webkit-box;
+  max-width: 100%;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #57606a;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.repo-preview-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid #d8dee4;
+}
+
+.repo-preview-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.repo-preview-topics span {
+  padding: 2px 6px;
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  color: #57606a;
+  font-size: 0.58rem;
+  white-space: nowrap;
+}
+
+.repo-preview-action {
+  flex: 0 0 auto;
+  color: #0969da;
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .proj-thumb img {
   width: 100%;
   height: 100%;
   min-height: 0;
-  object-fit: cover;
-  transition: transform 0.25s ease;
-}
-
-.proj-card:hover .proj-thumb img {
-  transform: scale(1.06);
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
 }
 
 .proj-card-body {
-  padding: 20px 22px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   flex: 1;
   min-width: 0;
 }
@@ -293,8 +422,8 @@
 
 .proj-problem {
   font-family: var(--mono);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: var(--dark);
 }
 
@@ -463,6 +592,7 @@
   box-shadow: 6px 6px 0 var(--dark);
 }
 
+/* Certificate cards scroll like projects; portrait documents stay contained in their preview frames. */
 .cert-scroll-track {
   display: flex;
   gap: 24px;
@@ -534,7 +664,10 @@
   justify-content: center;
   padding: 16px;
   background-color: var(--tint);
-  background-image: radial-gradient(rgba(18, 18, 18, 0.18) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(18, 18, 18, 0.18) 1px,
+    transparent 1px
+  );
   background-size: 16px 16px;
   text-align: center;
 }
@@ -549,7 +682,7 @@
 }
 
 .proj-thumb.image-missing::after {
-  content: "PROJECT PREVIEW\A Add image · 1200 x 800";
+  content: "PROJECT PREVIEW\A Add image · 3:2";
 }
 
 .cert-preview.image-missing::after {
@@ -637,6 +770,7 @@
   box-shadow: 4px 4px 0 var(--dark);
 }
 
+/* Coding activity cards and the terminal-style data/error states. */
 .term-header {
   background: #1e1e1e;
   border-bottom: 2px solid #333;
@@ -733,7 +867,7 @@
   margin-bottom: 24px;
 }
 
-.activity-card-head>span {
+.activity-card-head > span {
   font-size: 1.2rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -1010,6 +1144,7 @@
   padding: 24px 0;
 }
 
+/* About section photo, biography, and fact list. */
 .about-grid {
   display: grid;
   grid-template-columns: 300px 1fr;
@@ -1451,7 +1586,6 @@
   text-align: center;
 }
 
-
 footer {
   padding: 64px 0;
   border-top: var(--border);
@@ -1571,7 +1705,6 @@ footer {
   color: #888;
 }
 
-
 /* ==================== FOOTER TREE LINKS ==================== */
 .footer-tree .ft-branch {
   color: var(--yellow);
@@ -1582,4 +1715,3 @@ footer {
 .footer-tree a:hover .ft-branch {
   color: #fff;
 }
-

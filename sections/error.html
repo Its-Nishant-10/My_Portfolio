@@ -1,5 +1,6 @@
 <!-- ==================== STANDALONE ERROR PAGE (sections/error.html) ==================== -->
 <!-- Access directly via: sections/error.html or sections/error.html?code=404&reason=Not+Found -->
+<!-- The query parameters populate the diagnostic code and reason below; this page works without section includes. -->
 <!doctype html>
 <html lang="en">
 
@@ -41,14 +42,15 @@
             <span>FALLBACK: READY</span>
           </div>
           <p><span class="ep-prompt">$</span> ssh guest@nishant.dev -p 22</p>
-          <p id="err-reason"><span class="ep-warn">[WARN]</span> Something failed to load or the requested route was not found.</p>
+          <p id="err-reason"><span class="ep-warn">[WARN]</span> Something failed to load or the requested route was not
+            found.</p>
           <p><span class="ep-ok">[INFO]</span> Core portfolio files &amp; contact links remain accessible below.</p>
         </div>
 
         <div class="error-actions">
           <a href="../index.html" class="btn btn-primary err-btn-main">↻ Retry &amp; Go Home</a>
           <div class="error-sub-actions">
-            <a href="../contents/nishant_resume.pdf" download="Nishant_Nahar_Resume.pdf" class="btn">Resume ↓</a>
+            <a href="../contents/resume.pdf" download="Nishant_Nahar_Resume.pdf" class="btn">Resume ↓</a>
             <a href="https://github.com/Its-Nishant-10" target="_blank" rel="noopener" class="btn">
               <i class="fa-brands fa-github"></i> GitHub
             </a>

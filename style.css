@@ -1,4 +1,4 @@
-/* Main Stylesheet Entry — Imports modular section stylesheets */
+/* Stylesheet entry point. Keep base tokens first and responsive overrides last in this import order. */
 @import url("css/base.css");
 @import url("css/sections.css");
 @import url("css/overlays.css");
